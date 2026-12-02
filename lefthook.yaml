@@ -1,0 +1,11 @@
+pre-commit:
+  commands:
+    check:
+      run: npm run lint
+      glob: '*.{ts,tsx}'
+      stage_fixed: true
+
+commit-msg:
+  commands:
+    validate-commit:
+      run: npm exec tsx tools/commit-msg.ts {1}
