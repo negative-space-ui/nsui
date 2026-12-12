@@ -4,3 +4,5 @@
 @import './styles/theme.css';
 
 @import './ui/action/button/button.css';
+
+@import './ui/layout/typography/typography.css';
