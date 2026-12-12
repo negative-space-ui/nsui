@@ -1,0 +1,63 @@
+@layer components {
+  .typography {
+    &.typography--transition-color {
+      @apply transition-duration transition-[color] ease-in-out;
+    }
+
+    &.typography--h1 {
+      @apply text-4xl;
+    }
+
+    &.typography--h2 {
+      @apply text-3xl;
+    }
+
+    &.typography--h3 {
+      @apply text-2xl;
+    }
+
+    &.typography--h4 {
+      @apply text-xl;
+    }
+
+    &.typography--h5 {
+      @apply text-lg;
+    }
+
+    &.typography--h6 {
+      @apply text-base;
+    }
+
+    &.typography--neutral {
+      @apply text-neutral-foreground;
+    }
+
+    &.typography--muted {
+      @apply text-muted-foreground;
+    }
+
+    &.typography--weight-normal {
+      @apply font-normal;
+    }
+
+    &.typography--weight-medium {
+      @apply font-medium;
+    }
+
+    &.typography--weight-semibold {
+      @apply font-semibold;
+    }
+
+    &.typography--weight-bold {
+      @apply font-bold;
+    }
+
+    &.typography--underline {
+      @apply underline;
+    }
+
+    &.typography--italic {
+      @apply italic;
+    }
+  }
+}
