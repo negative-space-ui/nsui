@@ -1,0 +1,6 @@
+@import 'tailwindcss';
+
+@import './styles/animation.css';
+@import './styles/theme.css';
+
+@import './ui/action/button/button.css';
