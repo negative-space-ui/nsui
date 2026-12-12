@@ -79,7 +79,7 @@ export interface ButtonProps extends Omit<AriaButtonProps, 'className' | 'style'
    * Defines the button's color scheme.
    * Defaults to `neutral`. Overridden by `isDanger` when enabled.
    */
-  color?: string
+  color?: 'neutral' | string
 }
 
 export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
