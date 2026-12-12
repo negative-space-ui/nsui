@@ -7,7 +7,8 @@
   "types": "dist/index.d.ts",
   "allowScripts": {
     "lefthook@2.2.4": true,
-    "esbuild@0.28.2": true
+    "esbuild@0.28.2": true,
+    "@parcel/watcher": false
   },
   "scripts": {
     "build": "tsc -p tsconfig.json",
@@ -16,25 +17,44 @@
     "prepare": "lefthook install",
     "prettier": "prettier --write .",
     "preview": "storybook dev -p 6006",
+    "test": "jest",
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
-    "react": "^19.3.1"
+    "@testing-library/user-event": "^14.6.14",
+    "lucide-react": "^1.88.0",
+    "react": "^19.3.1",
+    "react-aria-components": "^1.23.0",
+    "tailwind-variants": "^4.1.0",
+    "tailwindcss": "^4.3.5"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
     "@storybook/addon-a11y": "^11.0.1",
     "@storybook/addon-docs": "^11.0.1",
     "@storybook/react-vite": "^11.0.1",
+    "@tailwindcss/vite": "^4.3.5",
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^8.0.0",
+    "@testing-library/react": "^16.3.3",
+    "@types/jest": "^30.0.0",
     "@types/react": "^19.3.3",
     "eslint": "^10.16.0",
     "eslint-plugin-simple-import-sort": "^14.0.0",
+    "jest": "^30.4.2",
+    "jest-environment-jsdom": "^30.5.2",
     "lefthook": "^2.2.4",
     "prettier": "^3.10.1",
     "prettier-plugin-tailwindcss": "^0.8.1",
     "storybook": "^11.0.1",
+    "ts-jest": "^29.4.15",
     "tsx": "^4.23.15",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.74.0"
+    "typescript-eslint": "^8.74.0",
+    "vite-tsconfig-paths": "^6.1.1"
+  },
+  "overrides": {
+    "glob": "^14.0.6",
+    "minimatch": "^11.0.10"
   }
 }

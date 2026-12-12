@@ -1,0 +1,151 @@
+@layer components {
+  .button {
+    @apply flex cursor-pointer items-center justify-center outline-0;
+
+    &.button--xs {
+      @apply px-1 py-0.5 text-xs;
+
+      .button__prefix {
+        @apply mr-1;
+      }
+
+      .button__suffix {
+        @apply ml-1;
+      }
+    }
+
+    &.button--sm {
+      @apply px-1.5 py-1 text-sm;
+
+      .button__prefix {
+        @apply mr-1;
+      }
+
+      .button__suffix {
+        @apply ml-1;
+      }
+    }
+
+    &.button--md {
+      @apply px-1.5 py-1 text-base;
+
+      .button__prefix {
+        @apply mr-1.5;
+      }
+
+      .button__suffix {
+        @apply ml-1.5;
+      }
+    }
+
+    &.button--lg {
+      @apply px-2 py-1 text-lg;
+
+      .button__prefix {
+        @apply mr-1.5;
+      }
+
+      .button__suffix {
+        @apply ml-1.5;
+      }
+    }
+
+    &.button--xl {
+      @apply px-2.5 py-1.5 text-xl;
+
+      .button__prefix {
+        @apply mr-1.5;
+      }
+
+      .button__suffix {
+        @apply ml-1.5;
+      }
+    }
+
+    &.button--2xl {
+      @apply px-2.5 py-1.5 text-2xl;
+
+      .button__prefix {
+        @apply mr-1.5;
+      }
+
+      .button__suffix {
+        @apply ml-1.5;
+      }
+    }
+
+    &.button--3xl {
+      @apply px-3 py-2 text-3xl;
+
+      .button__prefix {
+        @apply mr-2;
+      }
+
+      .button__suffix {
+        @apply ml-2;
+      }
+    }
+
+    &.button--4xl {
+      @apply px-4 py-2.5 text-4xl;
+
+      .button__prefix {
+        @apply mr-2;
+      }
+
+      .button__suffix {
+        @apply ml-2;
+      }
+    }
+
+    &.button--color-transition:not(.button--scale-animation) {
+      @apply transition-duration transition-[background,border,color] ease-in-out;
+    }
+
+    &.button--scale-animation:not(.button--color-transition) {
+      @apply transition-duration scale-100 transition-[scale] ease-in-out data-pressed:scale-96;
+    }
+
+    &.button--color-transition.button--scale-animation {
+      @apply transition-duration scale-100 transition-[background,border,color,scale] ease-in-out data-pressed:scale-96;
+    }
+
+    &.button--solid {
+      &.button--neutral {
+        @apply bg-neutral-foreground text-neutral-background;
+        @apply data-focus-visible:bg-neutral-hover data-hovered:bg-neutral-hover;
+      }
+
+      &.button--danger {
+        @apply bg-danger-background text-danger-foreground;
+        @apply data-focus-visible:bg-danger-hover data-hovered:bg-danger-hover;
+      }
+    }
+
+    &.button--outline {
+      @apply border;
+
+      &.button--neutral {
+        @apply data-hovered:bg-neutral-foreground data-hovered:text-neutral-background border-neutral-foreground;
+        @apply data-focus-visible:bg-neutral-foreground data-focus-visible:text-neutral-background;
+      }
+
+      &.button--danger {
+        @apply border-danger-background text-danger-background;
+        @apply data-hovered:bg-danger-background data-hovered:text-danger-foreground;
+        @apply data-focus-visible:bg-danger-background data-focus-visible:text-danger-foreground;
+      }
+    }
+
+    &.button--ghost {
+      &.button--neutral {
+        @apply data-hovered:bg-neutral-ghost text-neutral-foreground data-focus-visible:bg-neutral-ghost;
+      }
+
+      &.button--danger {
+        @apply data-hovered:bg-danger-ghost data-hovered:text-danger-ghost-foreground;
+        @apply data-focus-visible:bg-danger-ghost data-focus-visible:text-danger-ghost-foreground;
+      }
+    }
+  }
+}
