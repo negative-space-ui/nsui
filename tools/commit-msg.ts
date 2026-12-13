@@ -1,12 +1,12 @@
 #!/usr/bin/env node
-
 import fs from 'node:fs'
+import path from 'node:path'
 
 const COMMIT_TYPES = 'build|chore|ci|docs|feat|fix|perf|refactor|revert|style|test'
 
 const typePattern = new RegExp(`^(${COMMIT_TYPES})`)
 
-const fullPattern = new RegExp(`^(${COMMIT_TYPES})(\\([a-z0-9._/-]+\\))?(!)?: [^\\s].+$`)
+const fullPattern = new RegExp(String.raw`^(${COMMIT_TYPES})(\([a-z0-9._/-]+\))?(!)?: [^\s].+$`)
 
 function main(): void {
   const file: string | undefined = process.argv[2]
@@ -16,9 +16,8 @@ function main(): void {
   }
 
   let content: string
-
   try {
-    content = fs.readFileSync(file, 'utf8')
+    content = fs.readFileSync(safePath(file), 'utf8')
   } catch {
     fail('could not read commit message file')
   }
@@ -87,7 +86,7 @@ function validateSeparator(message: string): void {
 }
 
 function normalize(value: string): string {
-  const lines = value.replace(/\r\n/g, '\n').split('\n')
+  const lines = value.replaceAll(/\r\n/g, '\n').split('\n')
 
   for (const line of lines) {
     const trimmed = line.trim()
@@ -107,6 +106,18 @@ function shouldSkip(message: string): boolean {
 function fail(message: string): never {
   console.error(`error: ${message}`)
   process.exit(1)
+}
+
+export function safePath(filePath: string): string {
+  const resolved = fs.realpathSync(filePath)
+  const baseDir = fs.realpathSync(process.cwd())
+  const relative = path.relative(baseDir, resolved)
+
+  if (relative === '..' || relative.startsWith(`..${path.sep}`) || path.isAbsolute(relative)) {
+    fail('commit message file is outside the working directory')
+  }
+
+  return resolved
 }
 
 main()
