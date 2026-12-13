@@ -4,7 +4,7 @@ import simpleImportSort from 'eslint-plugin-simple-import-sort'
 import tseslint from 'typescript-eslint'
 
 export default defineConfig([
-  globalIgnores(['/dist/**', '**/node_modules/**']),
+  globalIgnores(['**/dist/**', '**/node_modules/**']),
   js.configs.recommended,
   ...tseslint.configs.recommended,
   {
