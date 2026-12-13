@@ -15,9 +15,18 @@ function main(): void {
     fail('commit message file not provided')
   }
 
-  let content: string
+  let safeFile: string
+
   try {
-    content = fs.readFileSync(safePath(file), 'utf8')
+    safeFile = safePath(file)
+  } catch {
+    fail('could not resolve commit message file')
+  }
+
+  let content: string
+
+  try {
+    content = fs.readFileSync(safeFile, 'utf8')
   } catch {
     fail('could not read commit message file')
   }
@@ -86,7 +95,7 @@ function validateSeparator(message: string): void {
 }
 
 function normalize(value: string): string {
-  const lines = value.replaceAll(/\r\n/g, '\n').split('\n')
+  const lines = value.replaceAll('\r\n', '\n').split('\n')
 
   for (const line of lines) {
     const trimmed = line.trim()
@@ -109,12 +118,12 @@ function fail(message: string): never {
 }
 
 export function safePath(filePath: string): string {
-  const resolved = fs.realpathSync(filePath)
   const baseDir = fs.realpathSync(process.cwd())
+  const resolved = fs.realpathSync(path.resolve(baseDir, filePath))
   const relative = path.relative(baseDir, resolved)
 
   if (relative === '..' || relative.startsWith(`..${path.sep}`) || path.isAbsolute(relative)) {
-    fail('commit message file is outside the working directory')
+    throw new Error('Commit message file is outside the working directory')
   }
 
   return resolved
