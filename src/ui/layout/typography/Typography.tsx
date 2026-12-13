@@ -32,10 +32,10 @@ export type TypographyProps<T extends TypographyAs = 'p'> = {
   /**
    * The color of the typography.
    */
-  color?: 'neutral' | 'muted' | string
+  color?: 'neutral' | 'muted' | (string & {})
 } & Omit<ComponentPropsWithoutRef<T>, 'as'>
 
-export function Typography<T extends TypographyAs = 'p'>({
+export const Typography = <T extends TypographyAs = 'p'>({
   as,
   className,
   transitionColor,
@@ -44,7 +44,7 @@ export function Typography<T extends TypographyAs = 'p'>({
   italic = false,
   color = 'neutral',
   ...props
-}: TypographyProps<T>): ReactElement {
+}: TypographyProps<T>): ReactElement => {
   const Component = as ?? 'p'
 
   const resolvedTransitionColor = transitionColor ?? true
