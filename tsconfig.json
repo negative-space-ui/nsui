@@ -10,18 +10,12 @@
     "esModuleInterop": true,
     "allowSyntheticDefaultImports": true,
     "forceConsistentCasingInFileNames": true,
-    "declaration": true,
-    "declarationMap": true,
-    "emitDeclarationOnly": true,
     "isolatedModules": true,
     "verbatimModuleSyntax": true,
-    "noEmit": false,
     "noUnusedLocals": true,
     "noUnusedParameters": true,
     "noFallthroughCasesInSwitch": true,
     "types": ["jest", "@testing-library/jest-dom"],
-    "rootDir": "./src",
-    "outDir": "./dist",
     "paths": {
       "@/*": ["./src/*"]
     }
