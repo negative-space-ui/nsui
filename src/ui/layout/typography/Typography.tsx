@@ -1,5 +1,6 @@
 import type { ComponentPropsWithoutRef, ReactElement } from 'react'
 
+import { useNSUI } from '@/provider/useNSUI'
 import { cn } from '@/utils/cn'
 
 import { typographyStyles } from './Typography.styles'
@@ -47,7 +48,9 @@ export const Typography = <T extends TypographyAs = 'p'>({
 }: TypographyProps<T>): ReactElement => {
   const Component = as ?? 'p'
 
-  const resolvedTransitionColor = transitionColor ?? true
+  const { application } = useNSUI()
+
+  const resolvedTransitionColor = transitionColor ?? application?.transitionColor
 
   const resolvedWeight = Component === 'p' ? (weight ?? 'normal') : 'semibold'
 

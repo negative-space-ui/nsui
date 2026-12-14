@@ -8,7 +8,8 @@ export function NSUIProvider({ children, value }: NSUIContextProps & { value?: N
       ...value,
       application: {
         ...value?.application,
-        radius: value?.application?.radius ?? 'md'
+        radius: value?.application?.radius ?? 'md',
+        transitionColor: value?.application?.transitionColor ?? true
       }
     }),
     [value]

@@ -113,7 +113,7 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
 
     const resolvedAnimation = (animation?.scale ?? true) ? ('scale' as const) : undefined
 
-    const resolvedTransitionColor = transitionColor ?? true
+    const resolvedTransitionColor = transitionColor ?? application?.transitionColor
 
     const resolvedColor = isDanger ? 'danger' : (color ?? 'neutral')
 

@@ -13,6 +13,10 @@ export interface NSUIContextValue {
      * This can be one of the following values: 'none', 'sm', 'md', 'lg', 'xl', or 'full'.
      */
     radius?: Radius
+    /**
+     * Indicates whether color transitions should be applied to components within the application.
+     */
+    transitionColor?: boolean
   }
 }
 
