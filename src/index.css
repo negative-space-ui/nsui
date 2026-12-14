@@ -9,5 +9,6 @@
 @import './ui/data-entry/input-password/input-password.css';
 
 @import './ui/feedback/skeleton/skeleton.css';
+@import './ui/feedback/loader/loader.css';
 
 @import './ui/layout/typography/typography.css';
