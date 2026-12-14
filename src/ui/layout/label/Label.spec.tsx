@@ -32,7 +32,7 @@ describe('<Label />', () => {
   })
 
   it('merges a custom className', () => {
-    render(<Label className="my-class">Name</Label>)
+    render(<Label classNames={{ root: 'my-class' }}>Name</Label>)
 
     expect(screen.getByText('Name')).toHaveClass('label-base', 'my-class')
   })
