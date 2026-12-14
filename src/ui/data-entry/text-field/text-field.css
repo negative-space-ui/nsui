@@ -1,0 +1,9 @@
+@layer components {
+  .text-field {
+    @apply flex flex-col;
+
+    .input {
+      @apply mt-1 mb-0.5;
+    }
+  }
+}

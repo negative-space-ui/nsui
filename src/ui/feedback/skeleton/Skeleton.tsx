@@ -1,11 +1,24 @@
 import { type HTMLAttributes } from 'react'
 
+import { useNSUI } from '@/provider/useNSUI'
 import { cn } from '@/utils/cn'
 
-export type SkeletonProps = HTMLAttributes<HTMLDivElement>
+export interface SkeletonProps extends HTMLAttributes<HTMLDivElement> {
+  transitionColor?: boolean
+}
 
 import { skeletonStyles } from './Skeleton.styles'
 
-export const Skeleton = ({ className, ...props }: SkeletonProps) => {
-  return <div {...props} className={cn(skeletonStyles(), className)} aria-hidden="true" />
+export const Skeleton = ({ className, transitionColor, ...props }: SkeletonProps) => {
+  const { application } = useNSUI()
+
+  const resolvedTransitionColor = transitionColor ?? application?.transitionColor
+
+  return (
+    <div
+      {...props}
+      className={cn(skeletonStyles({ transitionColor: resolvedTransitionColor }), className)}
+      aria-hidden="true"
+    />
+  )
 }
