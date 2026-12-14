@@ -1,0 +1,35 @@
+@layer components {
+  .loader {
+    &.loader--transition-color {
+      @apply transition-duration transition-[border] ease-in-out;
+    }
+
+    &.loader--spinner {
+      &.loader--sm {
+        @apply h-4 w-4 border-2 border-t-2;
+      }
+
+      &.loader--md {
+        @apply h-6 w-6 border-2 border-t-2;
+      }
+
+      &.loader--lg {
+        @apply h-8 w-8 border-3 border-t-3;
+      }
+
+      &.loader--xl {
+        @apply h-12 w-12 border-4 border-t-4;
+      }
+
+      @apply animate-spin rounded-full;
+
+      &.loader-neutral {
+        @apply border-neutral-foreground border-t-transparent;
+      }
+
+      &.loader-muted {
+        @apply border-muted-foreground border-t-transparent;
+      }
+    }
+  }
+}
