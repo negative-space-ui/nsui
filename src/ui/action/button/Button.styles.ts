@@ -19,16 +19,6 @@ export const buttonStyles = tv({
   variants: {
     fullWidth: fullWidthToken,
     radius: radiusTokens,
-    size: {
-      xs: 'button--xs',
-      sm: 'button--sm',
-      md: 'button--md',
-      lg: 'button--lg',
-      xl: 'button--xl',
-      '2xl': 'button--2xl',
-      '3xl': 'button--3xl',
-      '4xl': 'button--4xl'
-    },
     animation: {
       scale: 'button--scale-animation'
     },
@@ -45,5 +35,4 @@ export const buttonStyles = tv({
   }
 })
 
-export type ButtonSizes = VariantProps<typeof buttonStyles>['size']
 export type ButtonVariants = VariantProps<typeof buttonStyles>['variant']

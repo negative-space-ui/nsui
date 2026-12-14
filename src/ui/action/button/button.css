@@ -2,102 +2,6 @@
   .button {
     @apply flex cursor-pointer items-center justify-center outline-0;
 
-    &.button--xs {
-      @apply px-1 py-0.5 text-xs;
-
-      .button__prefix {
-        @apply mr-1;
-      }
-
-      .button__suffix {
-        @apply ml-1;
-      }
-    }
-
-    &.button--sm {
-      @apply px-1.5 py-1 text-sm;
-
-      .button__prefix {
-        @apply mr-1;
-      }
-
-      .button__suffix {
-        @apply ml-1;
-      }
-    }
-
-    &.button--md {
-      @apply px-1.5 py-1 text-base;
-
-      .button__prefix {
-        @apply mr-1.5;
-      }
-
-      .button__suffix {
-        @apply ml-1.5;
-      }
-    }
-
-    &.button--lg {
-      @apply px-2 py-1 text-lg;
-
-      .button__prefix {
-        @apply mr-1.5;
-      }
-
-      .button__suffix {
-        @apply ml-1.5;
-      }
-    }
-
-    &.button--xl {
-      @apply px-2.5 py-1.5 text-xl;
-
-      .button__prefix {
-        @apply mr-1.5;
-      }
-
-      .button__suffix {
-        @apply ml-1.5;
-      }
-    }
-
-    &.button--2xl {
-      @apply px-2.5 py-1.5 text-2xl;
-
-      .button__prefix {
-        @apply mr-1.5;
-      }
-
-      .button__suffix {
-        @apply ml-1.5;
-      }
-    }
-
-    &.button--3xl {
-      @apply px-3 py-2 text-3xl;
-
-      .button__prefix {
-        @apply mr-2;
-      }
-
-      .button__suffix {
-        @apply ml-2;
-      }
-    }
-
-    &.button--4xl {
-      @apply px-4 py-2.5 text-4xl;
-
-      .button__prefix {
-        @apply mr-2;
-      }
-
-      .button__suffix {
-        @apply ml-2;
-      }
-    }
-
     &.button--color-transition:not(.button--scale-animation) {
       @apply transition-duration transition-[background,border,color] ease-in-out;
     }
@@ -111,6 +15,8 @@
     }
 
     &.button--solid {
+      @apply px-2 py-1;
+
       &.button--neutral {
         @apply bg-neutral-foreground text-neutral-background;
         @apply data-focus-visible:bg-neutral-hover data-hovered:bg-neutral-hover;
@@ -123,6 +29,8 @@
     }
 
     &.button--outline {
+      @apply px-2 py-1;
+
       @apply border;
 
       &.button--neutral {
@@ -138,6 +46,8 @@
     }
 
     &.button--ghost {
+      @apply px-2 py-1;
+
       &.button--neutral {
         @apply data-hovered:bg-neutral-ghost text-neutral-foreground data-focus-visible:bg-neutral-ghost;
       }
