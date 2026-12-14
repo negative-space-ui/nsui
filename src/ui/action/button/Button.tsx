@@ -6,21 +6,27 @@ import { useNSUI } from '@/provider/useNSUI'
 import type { Radius } from '@/types/radius'
 import { cn, composeTV } from '@/utils/cn'
 
-import type { ButtonSizes, ButtonVariants } from './Button.styles'
 import {
   buttonContentStyles,
   buttonPrefixStyles,
   buttonStyles,
-  buttonSuffixStyles
+  buttonSuffixStyles,
+  type ButtonVariants
 } from './Button.styles'
 
 export interface ButtonProps extends Omit<AriaButtonProps, 'className' | 'style'> {
+  /**
+   * Custom class names for different parts of the button.
+   */
   classNames?: {
     root?: string
     prefix?: string
     content?: string
     suffix?: string
   }
+  /**
+   * Custom inline styles for different parts of the button.
+   */
   styles?: {
     root?: CSSProperties
     prefix?: CSSProperties
@@ -43,10 +49,6 @@ export interface ButtonProps extends Omit<AriaButtonProps, 'className' | 'style'
    * Controls the border radius of the button.
    */
   radius?: Radius
-  /**
-   * Controls the visual size of the button.
-   */
-  size?: ButtonSizes
   /**
    * Configures the button's interactive animations.
    */
@@ -92,11 +94,10 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
       suffix,
       fullWidth = false,
       radius,
-      size = 'lg',
       animation,
       transitionColor,
       isDanger,
-      variant = 'solid',
+      variant,
       color,
       onPress,
       isDisabled,
@@ -105,11 +106,14 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
     },
     ref
   ) => {
-    const { application } = useNSUI()
+    const { application, components } = useNSUI()
 
     const resolvedRadius = radius ?? application?.radius
 
-    const resolvedRippleAnimation = animation?.ripple ?? !['none', 'ghost'].includes(variant)
+    const resolvedVariant = variant ?? components?.button?.defaultVariant
+
+    const resolvedRippleAnimation =
+      animation?.ripple ?? !['none', 'ghost'].includes(resolvedVariant as string)
 
     const resolvedAnimation = (animation?.scale ?? true) ? ('scale' as const) : undefined
 
@@ -141,10 +145,9 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(
           {
             fullWidth,
             radius: resolvedRadius,
-            size,
             transitionColor: resolvedTransitionColor,
             animation: resolvedAnimation,
-            variant
+            variant: resolvedVariant
           },
           `button--${resolvedColor}`
         )}
