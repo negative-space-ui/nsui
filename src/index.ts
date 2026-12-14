@@ -6,6 +6,9 @@ export {
   InputPassword,
   type InputPasswordProps
 } from './ui/data-entry/input-password/InputPassword'
+export { TextField, type TextFieldProps } from './ui/data-entry/text-field/TextField'
 export { Loader, type LoaderProps } from './ui/feedback/loader/Loader'
 export { Skeleton, type SkeletonProps } from './ui/feedback/skeleton/Skeleton'
+export { FieldError, type FieldErrorProps } from './ui/layout/field-error/FieldError'
+export { Label, type LabelProps } from './ui/layout/label/Label'
 export { Typography, type TypographyProps } from './ui/layout/typography/Typography'

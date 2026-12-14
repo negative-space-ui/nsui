@@ -1,0 +1,17 @@
+@layer components {
+  .label {
+    @apply flex gap-1;
+
+    &.label--transition-color {
+      @apply transition-duration transition-[color] ease-in-out;
+    }
+
+    &.label--neutral {
+      @apply text-neutral-foreground;
+    }
+
+    &.label--danger {
+      @apply text-danger-background;
+    }
+  }
+}

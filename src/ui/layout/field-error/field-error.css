@@ -1,0 +1,9 @@
+@layer components {
+  .field-error {
+    @apply text-danger-background ml-1 text-sm;
+
+    &.field-error--transition-color {
+      @apply transition-duration transition-[color] ease-in-out;
+    }
+  }
+}
