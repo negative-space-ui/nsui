@@ -6,4 +6,6 @@ export {
   InputPassword,
   type InputPasswordProps
 } from './ui/data-entry/input-password/InputPassword'
+export { Loader, type LoaderProps } from './ui/feedback/loader/Loader'
+export { Skeleton, type SkeletonProps } from './ui/feedback/skeleton/Skeleton'
 export { Typography, type TypographyProps } from './ui/layout/typography/Typography'

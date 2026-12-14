@@ -1,0 +1,5 @@
+@layer components {
+  .skeleton {
+    @apply bg-neutral-ghost transition-duration animate-pulse;
+  }
+}
