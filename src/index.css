@@ -11,4 +11,5 @@
 @import './ui/feedback/loader/loader.css';
 @import './ui/feedback/skeleton/skeleton.css';
 
+@import './ui/layout/label/label.css';
 @import './ui/layout/typography/typography.css';
