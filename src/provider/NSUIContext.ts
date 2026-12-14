@@ -1,6 +1,8 @@
 import { createContext, type ReactNode } from 'react'
 
 import type { Radius } from '@/types/radius'
+import type { ButtonVariants } from '@/ui/action/button/Button.styles'
+import type { InputVariants } from '@/ui/data-entry/input/Input.styles'
 
 export interface NSUIContextProps {
   children: ReactNode
@@ -17,6 +19,14 @@ export interface NSUIContextValue {
      * Indicates whether color transitions should be applied to components within the application.
      */
     transitionColor?: boolean
+  }
+  components?: {
+    button?: {
+      defaultVariant?: ButtonVariants
+    }
+    input?: {
+      defaultVariant?: InputVariants
+    }
   }
 }
 

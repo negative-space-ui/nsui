@@ -5,4 +5,7 @@
 
 @import './ui/action/button/button.css';
 
+@import './ui/data-entry/input/input.css';
+@import './ui/data-entry/input-password/input-password.css';
+
 @import './ui/layout/typography/typography.css';

@@ -10,6 +10,14 @@ export function NSUIProvider({ children, value }: NSUIContextProps & { value?: N
         ...value?.application,
         radius: value?.application?.radius ?? 'md',
         transitionColor: value?.application?.transitionColor ?? true
+      },
+      components: {
+        button: {
+          defaultVariant: value?.components?.button?.defaultVariant ?? 'solid'
+        },
+        input: {
+          defaultVariant: value?.components?.input?.defaultVariant ?? 'solid'
+        }
       }
     }),
     [value]

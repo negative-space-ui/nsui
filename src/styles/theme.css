@@ -1,8 +1,10 @@
 @theme inline {
   --color-neutral-background: var(--neutral-background);
   --color-neutral-foreground: var(--neutral-foreground);
+  --color-neutral-border: var(--neutral-border);
   --color-neutral-hover: var(--neutral-hover);
   --color-neutral-ghost: var(--neutral-ghost);
+  --color-neutral-ghost-hover: var(--neutral-ghost-hover);
 
   --color-muted-foreground: var(--muted-foreground);
 
@@ -10,6 +12,7 @@
   --color-danger-foreground: var(--danger-foreground);
   --color-danger-hover: var(--danger-hover);
   --color-danger-ghost: var(--danger-ghost);
+  --color-danger-ghost-hover: var(--danger-ghost-hover);
   --color-danger-ghost-foreground: var(--danger-ghost-foreground);
 }
 
@@ -23,8 +26,10 @@
 
     --neutral-background: hsl(210 40% 96%);
     --neutral-foreground: hsl(210 40% 4%);
+    --neutral-border: hsl(210 40% 4% / 30%);
     --neutral-hover: hsl(210 40% 14%);
     --neutral-ghost: hsl(210 40% 4% / 10%);
+    --neutral-ghost-hover: hsl(210 40% 4% / 16%);
 
     --muted-foreground: hsl(210 10% 50%);
 
@@ -32,14 +37,17 @@
     --danger-foreground: hsl(354 40% 96%);
     --danger-hover: hsl(354 75% 40%);
     --danger-ghost: hsl(354 75% 45% / 15%);
+    --danger-ghost-hover: hsl(354 75% 45% / 20%);
     --danger-ghost-foreground: hsl(354 75% 35%);
   }
 
   :root.dark {
     --neutral-background: hsl(210 40% 4%);
     --neutral-foreground: hsl(210 40% 96%);
+    --neutral-border: hsl(210 40% 96% / 30%);
     --neutral-hover: hsl(210 40% 86%);
     --neutral-ghost: hsl(210 40% 96% / 10%);
+    --neutral-ghost-hover: hsl(210 40% 96% / 16%);
 
     --muted-foreground: hsl(210 10% 50%);
 
@@ -47,6 +55,7 @@
     --danger-foreground: hsl(354 40% 96%);
     --danger-hover: hsl(354 75% 50%);
     --danger-ghost: hsl(354 75% 55% / 15%);
+    --danger-ghost-hover: hsl(354 75% 45% / 20%);
     --danger-ghost-foreground: hsl(354 75% 65%);
   }
 }

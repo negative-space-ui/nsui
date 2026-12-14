@@ -1,0 +1,80 @@
+@layer components {
+  .input {
+    @apply inline-flex items-center;
+
+    .input__prefix {
+      @apply mr-1 ml-2;
+    }
+
+    .input__suffix {
+      @apply mr-2 ml-1;
+    }
+
+    .input__content {
+      @apply my-0.5 flex-1 outline-0;
+    }
+
+    &.input--transition-color {
+      @apply transition-duration transition-[color,background,border] ease-in-out;
+    }
+
+    &.input--solid {
+      @apply border;
+
+      .input__content:first-child {
+        @apply ml-2;
+      }
+
+      .input__content:last-child {
+        @apply mr-2;
+      }
+
+      &.input--neutral {
+        @apply border-neutral-border bg-neutral-ghost;
+        @apply has-data-hovered:bg-neutral-ghost-hover focus-within:bg-neutral-ghost-hover;
+      }
+
+      &.input--danger {
+        @apply border-danger-background bg-danger-ghost text-danger-background;
+        @apply has-data-hovered:bg-danger-ghost-hover focus-within:bg-danger-ghost-hover;
+      }
+    }
+
+    &.input--underline {
+      @apply relative rounded-none! border-b;
+
+      &::after {
+        @apply absolute -bottom-px left-0 h-px w-full origin-center scale-x-0 content-[''];
+        @apply transition-transform duration-500 ease-in-out;
+      }
+
+      &:focus-within::after {
+        @apply scale-x-100;
+      }
+
+      .input__content:first-child {
+        @apply ml-1;
+      }
+
+      .input__content:last-child {
+        @apply mr-1;
+      }
+
+      &.input--neutral {
+        @apply border-neutral-border bg-transparent;
+
+        &::after {
+          @apply bg-neutral-hover;
+        }
+      }
+
+      &.input--danger {
+        @apply border-danger-background text-danger-background bg-transparent;
+
+        &::after {
+          @apply bg-danger-hover;
+        }
+      }
+    }
+  }
+}
