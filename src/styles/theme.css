@@ -7,6 +7,7 @@
   --color-neutral-ghost-hover: var(--neutral-ghost-hover);
 
   --color-muted-foreground: var(--muted-foreground);
+  --color-muted-background: var(--muted-background);
 
   --color-danger-background: var(--danger-background);
   --color-danger-foreground: var(--danger-foreground);
@@ -32,6 +33,7 @@
     --neutral-ghost-hover: hsl(210 40% 4% / 16%);
 
     --muted-foreground: hsl(210 10% 50%);
+    --muted-background: hsl(210 10% 90%);
 
     --danger-background: hsl(354 75% 45%);
     --danger-foreground: hsl(354 40% 96%);
@@ -50,6 +52,7 @@
     --neutral-ghost-hover: hsl(210 40% 96% / 16%);
 
     --muted-foreground: hsl(210 10% 50%);
+    --muted-background: hsl(210 10% 20%);
 
     --danger-background: hsl(354 75% 45%);
     --danger-foreground: hsl(354 40% 96%);

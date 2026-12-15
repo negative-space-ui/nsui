@@ -2,6 +2,7 @@ import './index.css'
 
 export { useSchemaForm, type UseSchemaFormOptions } from './hooks/useSchemaForm'
 export { Button, type ButtonProps } from './ui/action/button/Button'
+export { Surface, type SurfaceProps } from './ui/data-display/surface/Surface'
 export { Form, type FormProps } from './ui/data-entry/form/Form'
 export { Input, type InputProps } from './ui/data-entry/input/Input'
 export {
