@@ -14,14 +14,14 @@ import { textFieldStyles } from './TextField.styles'
 export interface TextFieldProps extends AriaTextFieldProps {
   classNames?: {
     root?: string
-    label?: LabelProps['classNames']
-    input?: InputProps['classNames']
+    label?: NonNullable<LabelProps['classNames']>
+    input?: NonNullable<InputProps['classNames']>
     error?: string
   }
   styles?: {
     root?: CSSProperties
-    label?: LabelProps['styles']
-    input?: InputProps['styles']
+    label?: NonNullable<LabelProps['styles']>
+    input?: NonNullable<InputProps['styles']>
     error?: CSSProperties
   }
   label?: LabelProps['children']
