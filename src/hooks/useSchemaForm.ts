@@ -29,7 +29,7 @@ export const useSchemaForm = <S extends StandardSchemaV1>({
   schema,
   onValid
 }: UseSchemaFormOptions<S>) => {
-  const [validationErrors, setErrors] = useState<FormErrors>({})
+  const [validationErrors, setValidationErrors] = useState<FormErrors>({})
   const [isSubmitting, setIsSubmitting] = useState(false)
 
   const onSubmit = useCallback(
@@ -52,13 +52,19 @@ export const useSchemaForm = <S extends StandardSchemaV1>({
           const fieldErrors: FormErrors = {}
           for (const issue of result.issues) {
             const key = getIssueKey(issue)
-            ;(fieldErrors[key] ??= []).push(issue.message)
+
+            if (!fieldErrors[key]) {
+              fieldErrors[key] = []
+            }
+
+            fieldErrors[key].push(issue.message)
           }
-          setErrors(fieldErrors)
+
+          setValidationErrors(fieldErrors)
           return
         }
 
-        setErrors({})
+        setValidationErrors({})
         await onValid(result.value)
       } finally {
         setIsSubmitting(false)
@@ -67,5 +73,5 @@ export const useSchemaForm = <S extends StandardSchemaV1>({
     [schema, onValid]
   )
 
-  return { onSubmit, validationErrors, setErrors, isSubmitting }
+  return { onSubmit, validationErrors, setValidationErrors, isSubmitting }
 }
