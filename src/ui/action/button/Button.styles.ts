@@ -23,8 +23,7 @@ export const buttonStyles = tv({
       scale: 'button--scale-animation'
     },
     transitionColor: {
-      true: 'button--color-transition',
-      false: ''
+      true: 'button--color-transition'
     },
     variant: {
       none: '',

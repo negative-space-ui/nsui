@@ -14,8 +14,7 @@ export const typographyStyles = tv({
       span: 'typography--body'
     },
     transitionColor: {
-      true: 'typography--transition-color',
-      false: ''
+      true: 'typography--transition-color'
     },
     weight: {
       normal: 'typography--weight-normal',
@@ -24,12 +23,10 @@ export const typographyStyles = tv({
       bold: 'typography--weight-bold'
     },
     underline: {
-      true: 'typography--underline',
-      false: ''
+      true: 'typography--underline'
     },
     italic: {
-      true: 'typography--italic',
-      false: ''
+      true: 'typography--italic'
     }
   }
 })

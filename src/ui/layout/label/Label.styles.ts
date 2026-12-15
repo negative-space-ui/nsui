@@ -8,8 +8,7 @@ export const labelStyles = tv({
   base: 'label',
   variants: {
     transitionColor: {
-      true: 'label--transition-color',
-      false: ''
+      true: 'label--transition-color'
     }
   }
 })

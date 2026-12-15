@@ -4,8 +4,7 @@ export const loaderStyles = tv({
   base: 'loader',
   variants: {
     transitionColor: {
-      true: 'loader--transition-color',
-      false: ''
+      true: 'loader--transition-color'
     },
     size: {
       sm: 'loader--sm',

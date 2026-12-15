@@ -4,8 +4,7 @@ export const skeletonStyles = tv({
   base: 'skeleton',
   variants: {
     transitionColor: {
-      true: 'skeleton--transition-color',
-      false: ''
+      true: 'skeleton--transition-color'
     }
   }
 })
