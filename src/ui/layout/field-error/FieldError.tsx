@@ -3,6 +3,7 @@ import {
   type FieldErrorProps as FieldAriaFieldErrorProps
 } from 'react-aria-components'
 
+import { useNSUI } from '@/provider/useNSUI'
 import { cn } from '@/utils/cn'
 
 import { fieldErrorStyles } from './FieldError.styles'
@@ -12,5 +13,14 @@ export interface FieldErrorProps extends FieldAriaFieldErrorProps {
 }
 
 export const FieldError = ({ transitionColor, ...props }: FieldErrorProps) => {
-  return <AriaFieldError {...props} className={cn(fieldErrorStyles({ transitionColor }))} />
+  const { application } = useNSUI()
+
+  const resolvedTransitionColor = transitionColor ?? application?.transitionColor
+
+  return (
+    <AriaFieldError
+      {...props}
+      className={cn(fieldErrorStyles({ transitionColor: resolvedTransitionColor }))}
+    />
+  )
 }
