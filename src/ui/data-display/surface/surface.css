@@ -1,0 +1,7 @@
+@layer components {
+  .surface {
+    &.surface--muted {
+      @apply bg-muted-background w-fit px-3 py-2;
+    }
+  }
+}
