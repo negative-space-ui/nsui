@@ -2,7 +2,7 @@
   .skeleton {
     @apply bg-neutral-ghost transition-duration animate-pulse;
 
-    .skeleton--transition-color {
+    &.skeleton--transition-color {
       @apply transition-duration transition-[background] ease-in-out;
     }
   }
