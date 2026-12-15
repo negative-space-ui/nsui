@@ -62,18 +62,22 @@ export const TextField = ({
       isRequired={isRequired}
       style={styles?.root}
     >
-      <Label
-        styles={styles?.label}
-        classNames={classNames?.label}
-        isRequired={isRequired}
-        isDanger={isInvalid}
-      >
-        {label}
-      </Label>
-      <Input {...inputProps} classNames={classNames?.input} styles={styles?.input} />
-      <FieldError style={styles?.error} className={classNames?.error}>
-        {error}
-      </FieldError>
+      {({ isInvalid: isFieldInvalid }) => (
+        <>
+          <Label
+            styles={styles?.label}
+            classNames={classNames?.label}
+            isRequired={isRequired}
+            isDanger={isFieldInvalid}
+          >
+            {label}
+          </Label>
+          <Input {...inputProps} classNames={classNames?.input} styles={styles?.input} />
+          <FieldError style={styles?.error} className={classNames?.error}>
+            {error}
+          </FieldError>
+        </>
+      )}
     </AriaTextField>
   )
 }
