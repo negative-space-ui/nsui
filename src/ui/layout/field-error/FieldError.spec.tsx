@@ -5,7 +5,12 @@ import { Input, TextField } from 'react-aria-components'
 
 import { FieldError } from './FieldError'
 
+const mockUseNSUI = jest.fn()
 const mockFieldErrorStyles = jest.fn()
+
+jest.mock('@/provider/useNSUI', () => ({
+  useNSUI: () => mockUseNSUI()
+}))
 
 jest.mock('./FieldError.styles', () => ({
   fieldErrorStyles: (...args: unknown[]) => mockFieldErrorStyles(...args)
@@ -23,6 +28,7 @@ describe('<FieldError />', () => {
   beforeEach(() => {
     jest.clearAllMocks()
     mockFieldErrorStyles.mockReturnValue('field-error-base')
+    mockUseNSUI.mockReturnValue({ application: { transitionColor: true } })
   })
 
   it('renders the message with the base classes when the field is invalid', () => {
@@ -37,15 +43,25 @@ describe('<FieldError />', () => {
     expect(screen.queryByText('Required field')).not.toBeInTheDocument()
   })
 
-  it('forwards transitionColor to the styles', () => {
-    renderField(<FieldError transitionColor>Required field</FieldError>)
+  it('resolves transitionColor from the provider and lets the prop override it', () => {
+    const { rerender } = renderField(<FieldError>Required field</FieldError>)
 
     expect(mockFieldErrorStyles).toHaveBeenLastCalledWith({ transitionColor: true })
+
+    rerender(
+      <TextField aria-label="Name" isInvalid>
+        <Input />
+        <FieldError transitionColor={false}>Required field</FieldError>
+      </TextField>
+    )
+
+    expect(mockFieldErrorStyles).toHaveBeenLastCalledWith({ transitionColor: false })
   })
 
-  it('calls the styles with transitionColor undefined by default', () => {
-    renderField(<FieldError>Required field</FieldError>)
+  it('does not crash when the provider has no configuration', () => {
+    mockUseNSUI.mockReturnValue({ application: undefined })
 
-    expect(mockFieldErrorStyles).toHaveBeenLastCalledWith({ transitionColor: undefined })
+    expect(() => renderField(<FieldError>Required field</FieldError>)).not.toThrow()
+    expect(mockFieldErrorStyles).toHaveBeenCalledWith({ transitionColor: undefined })
   })
 })
