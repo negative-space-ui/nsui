@@ -7,6 +7,7 @@
 
 @import './ui/data-entry/input/input.css';
 @import './ui/data-entry/input-password/input-password.css';
+@import './ui/data-entry/password-field/password-field.css';
 @import './ui/data-entry/text-field/text-field.css';
 
 @import './ui/feedback/loader/loader.css';
