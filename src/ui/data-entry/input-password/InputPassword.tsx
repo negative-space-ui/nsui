@@ -11,13 +11,13 @@ export interface InputPasswordProps extends InputProps {
   /**
    * Additional class names for the input and its elements.
    */
-  classNames?: InputProps['classNames'] & {
+  classNames?: NonNullable<InputProps['classNames']> & {
     icon?: string
   }
   /**
    * Additional styles for the input and its elements.
    */
-  styles?: InputProps['styles'] & {
+  styles?: NonNullable<InputProps['styles']> & {
     icon?: CSSProperties
   }
   /**

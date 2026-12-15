@@ -17,6 +17,12 @@ type Story = StoryObj<typeof meta>
 
 export const Default: Story = {}
 
+export const IsDanger: Story = {
+  args: {
+    isDanger: true
+  }
+}
+
 export const WithIndicator: Story = {
   args: {
     isRequired: true

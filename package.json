@@ -21,6 +21,7 @@
     "typecheck": "tsc --noEmit"
   },
   "dependencies": {
+    "@standard-schema/spec": "^1.1.0",
     "@testing-library/user-event": "^14.6.14",
     "lucide-react": "^1.88.0",
     "react": "^19.3.1",
@@ -51,7 +52,8 @@
     "tsup": "^9.0.0",
     "tsx": "^4.23.15",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.74.0"
+    "typescript-eslint": "^8.74.0",
+    "zod": "^4.6.7"
   },
   "overrides": {
     "glob": "^14.0.6",
