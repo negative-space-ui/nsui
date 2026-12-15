@@ -1,0 +1,17 @@
+@layer components {
+  .separator {
+    @apply opacity-50;
+
+    &.separator--transition-color {
+      @apply transition-duration transition-[border] ease-in-out;
+    }
+
+    &.separator--neutral {
+      @apply border-neutral-foreground;
+    }
+
+    &.separator--muted {
+      @apply border-muted-foreground;
+    }
+  }
+}
