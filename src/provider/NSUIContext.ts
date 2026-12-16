@@ -39,6 +39,12 @@ export interface NSUIContextValue {
         scale?: boolean
       }
     }
+    modal?: {
+      defaultAnimations?: {
+        fade?: boolean
+        scale?: boolean
+      }
+    }
   }
 }
 
