@@ -1,0 +1,49 @@
+@layer components {
+  .modal__overlay {
+    @apply transition-duration fixed inset-0 z-50 flex items-center justify-center transition-opacity ease-in-out data-entering:opacity-0 data-exiting:opacity-0;
+
+    &.modal__overlay--visible {
+      @apply bg-neutral-foreground/50;
+    }
+  }
+
+  .modal {
+    @apply bg-muted-background border-muted-foreground/10 transition-duration w-full max-w-md border p-4 ease-in-out;
+
+    &.modal--animation-fade {
+      @apply data-entering:opacity-0 data-exiting:opacity-0;
+    }
+
+    &.modal--animation-scale {
+      @apply data-entering:scale-95 data-exiting:scale-95;
+    }
+
+    &.modal--transition-color:not(.modal--animation-fade):not(.modal--animation-scale) {
+      @apply transition-[background-color,border,color];
+    }
+
+    &.modal--animation-fade:not(.modal--transition-color):not(.modal--animation-scale) {
+      @apply transition-opacity;
+    }
+
+    &.modal--animation-scale:not(.modal--transition-color):not(.modal--animation-fade) {
+      @apply transition-[scale];
+    }
+
+    &.modal--transition-color.modal--animation-fade:not(.modal--animation-scale) {
+      @apply transition-[background-color,border,color,opacity];
+    }
+
+    &.modal--transition-color.modal--animation-scale:not(.modal--animation-fade) {
+      @apply transition-[background-color,border,color,scale];
+    }
+
+    &.modal--animation-fade.modal--animation-scale:not(.modal--transition-color) {
+      @apply transition-[opacity,scale];
+    }
+
+    &.modal--transition-color.modal--animation-fade.modal--animation-scale {
+      @apply transition-[background-color,border,color,opacity,scale];
+    }
+  }
+}

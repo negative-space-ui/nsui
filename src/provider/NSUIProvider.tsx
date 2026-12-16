@@ -32,6 +32,12 @@ export function NSUIProvider({
             fade: props.components?.tooltip?.defaultAnimations?.fade ?? true,
             scale: props.components?.tooltip?.defaultAnimations?.scale ?? true
           }
+        },
+        modal: {
+          defaultAnimations: {
+            fade: props.components?.modal?.defaultAnimations?.fade ?? true,
+            scale: props.components?.modal?.defaultAnimations?.scale ?? true
+          }
         }
       }
     }),

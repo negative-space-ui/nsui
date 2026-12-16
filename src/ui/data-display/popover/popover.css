@@ -1,6 +1,6 @@
 @layer components {
   .popover {
-    @apply bg-muted-background border-muted-foreground/10 border px-2 py-1 duration-200 ease-in-out;
+    @apply bg-muted-background border-muted-foreground/10 transition-duration border px-2 py-1 ease-in-out;
 
     &.popover--animation-fade {
       @apply data-entering:opacity-0 data-exiting:opacity-0;
