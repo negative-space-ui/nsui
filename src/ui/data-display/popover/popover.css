@@ -1,0 +1,41 @@
+@layer components {
+  .popover {
+    @apply bg-muted-background border-muted-foreground/10 border px-2 py-1 duration-200 ease-in-out;
+
+    &.popover--animation-fade {
+      @apply data-entering:opacity-0 data-exiting:opacity-0;
+    }
+
+    &.popover--animation-scale {
+      @apply data-entering:scale-95 data-exiting:scale-95;
+    }
+
+    &.popover--transition-color:not(.popover--animation-fade):not(.popover--animation-scale) {
+      @apply transition-[background-color,border,color];
+    }
+
+    &.popover--animation-fade:not(.popover--transition-color):not(.popover--animation-scale) {
+      @apply transition-opacity;
+    }
+
+    &.popover--animation-scale:not(.popover--transition-color):not(.popover--animation-fade) {
+      @apply transition-[scale];
+    }
+
+    &.popover--transition-color.popover--animation-fade:not(.popover--animation-scale) {
+      @apply transition-[background-color,border,color,opacity];
+    }
+
+    &.popover--transition-color.popover--animation-scale:not(.popover--animation-fade) {
+      @apply transition-[background-color,border,color,scale];
+    }
+
+    &.popover--animation-fade.popover--animation-scale:not(.popover--transition-color) {
+      @apply transition-[opacity,scale];
+    }
+
+    &.popover--transition-color.popover--animation-fade.popover--animation-scale {
+      @apply transition-[background-color,border,color,opacity,scale];
+    }
+  }
+}

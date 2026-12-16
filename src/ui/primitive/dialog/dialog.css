@@ -1,0 +1,7 @@
+@layer components {
+  .dialog {
+    &.dialog--transition-color {
+      @apply transition-duration transition-colors ease-in-out;
+    }
+  }
+}

@@ -5,6 +5,7 @@
 
 @import './ui/action/button/button.css';
 
+@import './ui/data-display/popover/popover.css';
 @import './ui/data-display/surface/surface.css';
 
 @import './ui/data-entry/form/form.css';
@@ -20,3 +21,5 @@
 @import './ui/layout/label/label.css';
 @import './ui/layout/separator/separator.css';
 @import './ui/layout/typography/typography.css';
+
+@import './ui/primitive/dialog/dialog.css';
