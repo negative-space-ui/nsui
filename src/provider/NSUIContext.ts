@@ -33,6 +33,12 @@ export interface NSUIContextValue {
         scale?: boolean
       }
     }
+    tooltip?: {
+      defaultAnimations?: {
+        fade?: boolean
+        scale?: boolean
+      }
+    }
   }
 }
 
