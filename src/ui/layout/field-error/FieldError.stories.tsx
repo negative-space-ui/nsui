@@ -4,7 +4,7 @@ import { TextField } from '../../data-entry/text-field/TextField'
 import { FieldError } from './FieldError'
 
 const meta = {
-  title: 'Layout/Field error',
+  title: 'Layout/Typography/Field error',
   component: FieldError,
   tags: ['autodocs']
 } satisfies Meta<typeof FieldError>

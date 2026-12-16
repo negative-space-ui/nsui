@@ -6,7 +6,7 @@ import { Tooltip } from './Tooltip'
 import { TooltipTrigger } from './TooltipTrigger'
 
 const meta = {
-  title: 'Data Display/Tooltip',
+  title: 'Data Display/Overlay/Tooltip',
   component: Tooltip,
   tags: ['autodocs'],
   args: {
