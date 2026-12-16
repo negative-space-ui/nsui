@@ -3,24 +3,9 @@
 @import './styles/animation.css';
 @import './styles/theme.css';
 
-@import './ui/action/button/button.css';
-
-@import './ui/data-display/popover/popover.css';
-@import './ui/data-display/surface/surface.css';
-
-@import './ui/data-entry/form/form.css';
-@import './ui/data-entry/input/input.css';
-@import './ui/data-entry/input-password/input-password.css';
-@import './ui/data-entry/password-field/password-field.css';
-@import './ui/data-entry/text-field/text-field.css';
-
-@import './ui/feedback/loader/loader.css';
-@import './ui/feedback/skeleton/skeleton.css';
-
-@import './ui/layout/field-error/field-error.css';
-@import './ui/layout/heading/heading.css';
-@import './ui/layout/label/label.css';
-@import './ui/layout/separator/separator.css';
-@import './ui/layout/body/body.css';
-
-@import './ui/primitive/dialog/dialog.css';
+@import './ui/action/index.css';
+@import './ui/data-display/index.css';
+@import './ui/data-entry/index.css';
+@import './ui/feedback/index.css';
+@import './ui/layout/index.css';
+@import './ui/primitive/index.css';
