@@ -1,62 +1,62 @@
 @layer components {
-  .typography {
-    &.typography--transition-color {
+  .heading {
+    &.heading--transition-color {
       @apply transition-duration transition-[color] ease-in-out;
     }
 
-    &.typography--h1 {
+    &.heading--level-1 {
       @apply text-4xl;
     }
 
-    &.typography--h2 {
+    &.heading--level-2 {
       @apply text-3xl;
     }
 
-    &.typography--h3 {
+    &.heading--level-3 {
       @apply text-2xl;
     }
 
-    &.typography--h4 {
+    &.heading--level-4 {
       @apply text-xl;
     }
 
-    &.typography--h5 {
+    &.heading--level-5 {
       @apply text-lg;
     }
 
-    &.typography--h6 {
+    &.heading--level-6 {
       @apply text-base;
     }
 
-    &.typography--neutral {
+    &.heading--neutral {
       @apply text-neutral-foreground;
     }
 
-    &.typography--muted {
+    &.heading--muted {
       @apply text-muted-foreground;
     }
 
-    &.typography--weight-normal {
+    &.heading--weight-normal {
       @apply font-normal;
     }
 
-    &.typography--weight-medium {
+    &.heading--weight-medium {
       @apply font-medium;
     }
 
-    &.typography--weight-semibold {
+    &.heading--weight-semibold {
       @apply font-semibold;
     }
 
-    &.typography--weight-bold {
+    &.heading--weight-bold {
       @apply font-bold;
     }
 
-    &.typography--underline {
+    &.heading--underline {
       @apply underline;
     }
 
-    &.typography--italic {
+    &.heading--italic {
       @apply italic;
     }
   }
