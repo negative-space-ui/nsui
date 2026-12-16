@@ -34,7 +34,7 @@ export interface HeadingProps extends AriaHeadingProps {
   color?: 'neutral' | 'muted' | (string & {})
 }
 
-export function Heading({
+export const Heading = ({
   className = undefined,
   level = 1,
   underline = false,
@@ -43,7 +43,7 @@ export function Heading({
   color = 'neutral',
   weight = 'semibold',
   ...props
-}: HeadingProps) {
+}: Readonly<HeadingProps>) => {
   return (
     <AriaHeading
       level={level}

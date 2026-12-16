@@ -27,7 +27,7 @@ export interface BodyProps extends AriaTextProps {
   color?: 'neutral' | 'muted' | (string & {})
 }
 
-export function Body({
+export const Body = ({
   className = undefined,
   weight = 'normal',
   underline = false,
@@ -35,7 +35,7 @@ export function Body({
   color = 'neutral',
   transitionColor = false,
   ...props
-}: BodyProps) {
+}: Readonly<BodyProps>) => {
   return (
     <AriaText
       className={cn(
