@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react'
 import { PasswordField } from './PasswordField'
 
 const meta = {
-  title: 'Data Entry/Form/PasswordField',
+  title: 'Data Entry/Form/Password field',
   component: PasswordField,
   tags: ['autodocs'],
   args: {
