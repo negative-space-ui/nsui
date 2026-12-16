@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react'
 import { TextField } from './TextField'
 
 const meta = {
-  title: 'Data Entry/Form/TextField',
+  title: 'Data Entry/Form/Text field',
   component: TextField,
   tags: ['autodocs'],
   args: {
