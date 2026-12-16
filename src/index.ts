@@ -20,3 +20,5 @@ export { FieldError, type FieldErrorProps } from './ui/layout/field-error/FieldE
 export { Label, type LabelProps } from './ui/layout/label/Label'
 export { Separator, type SeparatorProps } from './ui/layout/separator/Separator'
 export { Typography, type TypographyProps } from './ui/layout/typography/Typography'
+export { Dialog, type DialogProps } from './ui/primitive/dialog/Dialog'
+export { DialogTrigger, type DialogTriggerProps } from './ui/primitive/dialog/DialogTrigger'

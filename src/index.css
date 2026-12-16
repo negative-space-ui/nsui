@@ -20,3 +20,5 @@
 @import './ui/layout/label/label.css';
 @import './ui/layout/separator/separator.css';
 @import './ui/layout/typography/typography.css';
+
+@import './ui/primitive/dialog/dialog.css';
