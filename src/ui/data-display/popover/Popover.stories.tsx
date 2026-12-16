@@ -6,7 +6,7 @@ import { DialogTrigger } from '@/ui/primitive/dialog/DialogTrigger'
 import { Popover } from './Popover'
 
 const meta = {
-  title: 'Data Display/Popover',
+  title: 'Data Display/Overlay/Popover',
   component: Popover,
   tags: ['autodocs'],
   args: {

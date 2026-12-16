@@ -1,0 +1,41 @@
+@layer components {
+  .tooltip {
+    @apply bg-muted-background border-muted-foreground/10 transition-duration border px-2 py-1 ease-in-out;
+
+    &.tooltip--animation-fade {
+      @apply data-entering:opacity-0 data-exiting:opacity-0;
+    }
+
+    &.tooltip--animation-scale {
+      @apply data-entering:scale-95 data-exiting:scale-95;
+    }
+
+    &.tooltip--transition-color:not(.tooltip--animation-fade):not(.tooltip--animation-scale) {
+      @apply transition-[background-color,border,color];
+    }
+
+    &.tooltip--animation-fade:not(.tooltip--transition-color):not(.tooltip--animation-scale) {
+      @apply transition-opacity;
+    }
+
+    &.tooltip--animation-scale:not(.tooltip--transition-color):not(.tooltip--animation-fade) {
+      @apply transition-[scale];
+    }
+
+    &.tooltip--transition-color.tooltip--animation-fade:not(.tooltip--animation-scale) {
+      @apply transition-[background-color,border,color,opacity];
+    }
+
+    &.tooltip--transition-color.tooltip--animation-scale:not(.tooltip--animation-fade) {
+      @apply transition-[background-color,border,color,scale];
+    }
+
+    &.tooltip--animation-fade.tooltip--animation-scale:not(.tooltip--transition-color) {
+      @apply transition-[opacity,scale];
+    }
+
+    &.tooltip--transition-color.tooltip--animation-fade.tooltip--animation-scale {
+      @apply transition-[background-color,border,color,opacity,scale];
+    }
+  }
+}

@@ -11,8 +11,17 @@ import { cn } from '@/utils/cn'
 import { popoverStyles } from './Popover.styles'
 
 export interface PopoverProps extends AriaPopoverProps {
+  /**
+   * The border radius of the popover.
+   */
   radius?: Radius
+  /**
+   * Whether to apply a transition to color-related properties.
+   */
   transitionColor?: boolean
+  /**
+   * The animation settings for the popover.
+   */
   animation?: {
     scale?: boolean
     fade?: boolean

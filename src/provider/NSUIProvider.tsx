@@ -26,6 +26,18 @@ export function NSUIProvider({
             fade: props.components?.popover?.defaultAnimations?.fade ?? true,
             scale: props.components?.popover?.defaultAnimations?.scale ?? true
           }
+        },
+        tooltip: {
+          defaultAnimations: {
+            fade: props.components?.tooltip?.defaultAnimations?.fade ?? true,
+            scale: props.components?.tooltip?.defaultAnimations?.scale ?? true
+          }
+        },
+        modal: {
+          defaultAnimations: {
+            fade: props.components?.modal?.defaultAnimations?.fade ?? true,
+            scale: props.components?.modal?.defaultAnimations?.scale ?? true
+          }
         }
       }
     }),

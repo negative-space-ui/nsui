@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react'
 import { Label } from './Label'
 
 const meta = {
-  title: 'Layout/Label',
+  title: 'Layout/Typography/Label',
   component: Label,
   tags: ['autodocs'],
   args: {
