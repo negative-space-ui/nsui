@@ -17,6 +17,12 @@ export function NSUIProvider({ children, value }: NSUIContextProps & { value?: N
         },
         input: {
           defaultVariant: value?.components?.input?.defaultVariant ?? 'solid'
+        },
+        popover: {
+          defaultAnimations: {
+            fade: value?.components?.popover?.defaultAnimations?.fade ?? true,
+            scale: value?.components?.popover?.defaultAnimations?.scale ?? true
+          }
         }
       }
     }),

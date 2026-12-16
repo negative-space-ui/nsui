@@ -27,6 +27,12 @@ export interface NSUIContextValue {
     input?: {
       defaultVariant?: InputVariants
     }
+    popover?: {
+      defaultAnimations?: {
+        fade?: boolean
+        scale?: boolean
+      }
+    }
   }
 }
 
