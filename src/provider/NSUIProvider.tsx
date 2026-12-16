@@ -1,32 +1,35 @@
 import { useMemo } from 'react'
 
-import { NSUIContext, type NSUIContextProps, type NSUIContextValue } from './NSUIContext'
+import { NSUIContext, type NSUIContextValue } from './NSUIContext'
 
-export function NSUIProvider({ children, value }: NSUIContextProps & { value?: NSUIContextValue }) {
+export function NSUIProvider({
+  children,
+  ...props
+}: NSUIContextValue & { children: React.ReactNode }) {
   const contextValue = useMemo<NSUIContextValue>(
     () => ({
-      ...value,
+      ...props,
       application: {
-        ...value?.application,
-        radius: value?.application?.radius ?? 'md',
-        transitionColor: value?.application?.transitionColor ?? true
+        ...props.application,
+        radius: props.application?.radius ?? 'md',
+        transitionColor: props.application?.transitionColor ?? true
       },
       components: {
         button: {
-          defaultVariant: value?.components?.button?.defaultVariant ?? 'solid'
+          defaultVariant: props.components?.button?.defaultVariant ?? 'solid'
         },
         input: {
-          defaultVariant: value?.components?.input?.defaultVariant ?? 'solid'
+          defaultVariant: props.components?.input?.defaultVariant ?? 'solid'
         },
         popover: {
           defaultAnimations: {
-            fade: value?.components?.popover?.defaultAnimations?.fade ?? true,
-            scale: value?.components?.popover?.defaultAnimations?.scale ?? true
+            fade: props.components?.popover?.defaultAnimations?.fade ?? true,
+            scale: props.components?.popover?.defaultAnimations?.scale ?? true
           }
         }
       }
     }),
-    [value]
+    [props]
   )
 
   return <NSUIContext.Provider value={contextValue}>{children}</NSUIContext.Provider>
