@@ -18,8 +18,9 @@
 @import './ui/feedback/skeleton/skeleton.css';
 
 @import './ui/layout/field-error/field-error.css';
+@import './ui/layout/heading/heading.css';
 @import './ui/layout/label/label.css';
 @import './ui/layout/separator/separator.css';
-@import './ui/layout/typography/typography.css';
+@import './ui/layout/body/body.css';
 
 @import './ui/primitive/dialog/dialog.css';

@@ -1,0 +1,39 @@
+@layer components {
+  .body {
+    &.body--transition-color {
+      @apply transition-duration transition-[color] ease-in-out;
+    }
+
+    &.body--neutral {
+      @apply text-neutral-foreground;
+    }
+
+    &.body--muted {
+      @apply text-muted-foreground;
+    }
+
+    &.body--weight-normal {
+      @apply font-normal;
+    }
+
+    &.body--weight-medium {
+      @apply font-medium;
+    }
+
+    &.body--weight-semibold {
+      @apply font-semibold;
+    }
+
+    &.body--weight-bold {
+      @apply font-bold;
+    }
+
+    &.body--underline {
+      @apply underline;
+    }
+
+    &.body--italic {
+      @apply italic;
+    }
+  }
+}
