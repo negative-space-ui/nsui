@@ -8,6 +8,7 @@
 
   --color-muted-foreground: var(--muted-foreground);
   --color-muted-background: var(--muted-background);
+  --color-muted-hover: var(--muted-hover);
 
   --color-danger-background: var(--danger-background);
   --color-danger-foreground: var(--danger-foreground);
@@ -33,7 +34,8 @@
     --neutral-ghost-hover: hsl(210 40% 4% / 16%);
 
     --muted-foreground: hsl(210 10% 50%);
-    --muted-background: hsl(210 10% 90%);
+    --muted-background: hsl(210 10% 85%);
+    --muted-hover: hsl(210 10% 75%);
 
     --danger-background: hsl(354 75% 45%);
     --danger-foreground: hsl(354 40% 96%);
@@ -53,6 +55,7 @@
 
     --muted-foreground: hsl(210 10% 50%);
     --muted-background: hsl(210 10% 20%);
+    --muted-hover: hsl(210 10% 30%);
 
     --danger-background: hsl(354 75% 45%);
     --danger-foreground: hsl(354 40% 96%);

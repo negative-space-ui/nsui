@@ -1,7 +1,7 @@
 import type { Meta, StoryObj } from '@storybook/react'
 
 import { Button } from '@/ui/action/button/Button'
-import { DialogTrigger } from '@/ui/primitive/dialog/DialogTrigger'
+import { DialogTrigger } from '@/ui/layout/dialog/DialogTrigger'
 
 import { Popover } from './Popover'
 

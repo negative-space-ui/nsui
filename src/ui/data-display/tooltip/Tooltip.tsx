@@ -29,7 +29,7 @@ export type TooltipProps = AriaTooltipProps & {
 }
 
 export const Tooltip = forwardRef<HTMLDivElement, TooltipProps>(
-  ({ className, radius, transitionColor, animation, offset = 10, ...props }, ref) => {
+  ({ className = undefined, radius, transitionColor, animation, offset = 10, ...props }, ref) => {
     const { application, components } = useNSUI()
 
     const resolvedRadius = radius ?? application?.radius
