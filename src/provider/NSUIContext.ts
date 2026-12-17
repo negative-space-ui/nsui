@@ -27,6 +27,15 @@ export interface NSUIContextValue {
     input?: {
       defaultVariant?: InputVariants
     }
+    link?: {
+      defaultUnderline?: boolean
+    }
+    modal?: {
+      defaultAnimations?: {
+        fade?: boolean
+        scale?: boolean
+      }
+    }
     popover?: {
       defaultAnimations?: {
         fade?: boolean
@@ -34,12 +43,6 @@ export interface NSUIContextValue {
       }
     }
     tooltip?: {
-      defaultAnimations?: {
-        fade?: boolean
-        scale?: boolean
-      }
-    }
-    modal?: {
       defaultAnimations?: {
         fade?: boolean
         scale?: boolean
