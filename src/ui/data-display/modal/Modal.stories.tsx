@@ -1,8 +1,8 @@
 import type { Meta, StoryObj } from '@storybook/react'
 
 import { Button } from '@/ui/action/button/Button'
-import { Dialog } from '@/ui/primitive/dialog/Dialog'
-import { DialogTrigger } from '@/ui/primitive/dialog/DialogTrigger'
+import { Dialog } from '@/ui/layout/dialog/Dialog'
+import { DialogTrigger } from '@/ui/layout/dialog/DialogTrigger'
 
 import { Modal } from './Modal'
 
