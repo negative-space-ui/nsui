@@ -20,7 +20,7 @@ export interface SeparatorProps extends AriaSeparatorProps {
 }
 
 export const Separator = ({
-  className,
+  className = undefined,
   transitionColor,
   color = 'muted',
   ...props
