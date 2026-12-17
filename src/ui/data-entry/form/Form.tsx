@@ -9,7 +9,7 @@ export interface FormProps extends AriaFormProps {
   ref?: Ref<HTMLFormElement>
 }
 
-export const Form = ({ className, ref, ...props }: FormProps) => {
+export const Form = ({ className = undefined, ref, ...props }: FormProps) => {
   return <AriaForm {...props} ref={ref} className={cn(formStyles(), className)} />
 }
 

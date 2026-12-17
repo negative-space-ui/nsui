@@ -3,7 +3,7 @@ import type { Meta, StoryObj } from '@storybook/react'
 import { Dialog } from './Dialog'
 
 const meta = {
-  title: 'Primitive/Dialog',
+  title: 'Layout/Dialog',
   component: Dialog,
   tags: ['autodocs'],
   args: {

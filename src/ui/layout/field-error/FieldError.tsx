@@ -12,7 +12,11 @@ export interface FieldErrorProps extends FieldAriaFieldErrorProps {
   transitionColor?: boolean
 }
 
-export const FieldError = ({ transitionColor, ...props }: FieldErrorProps) => {
+export const FieldError = ({
+  className = undefined,
+  transitionColor,
+  ...props
+}: FieldErrorProps) => {
   const { application } = useNSUI()
 
   const resolvedTransitionColor = transitionColor ?? application?.transitionColor
@@ -20,7 +24,12 @@ export const FieldError = ({ transitionColor, ...props }: FieldErrorProps) => {
   return (
     <AriaFieldError
       {...props}
-      className={cn(fieldErrorStyles({ transitionColor: resolvedTransitionColor }))}
+      className={(values) =>
+        cn(
+          fieldErrorStyles({ transitionColor: resolvedTransitionColor }),
+          typeof className === 'function' ? className(values) : className
+        )
+      }
     />
   )
 }
