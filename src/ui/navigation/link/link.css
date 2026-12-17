@@ -1,0 +1,41 @@
+@layer components {
+  .link {
+    @apply cursor-pointer;
+
+    &.link--transition-color {
+      @apply transition-duration transition-[color] ease-in-out;
+    }
+
+    &.link--neutral {
+      @apply text-neutral-foreground;
+    }
+
+    &.link--muted {
+      @apply text-muted-foreground;
+    }
+
+    &.link--weight-normal {
+      @apply font-normal;
+    }
+
+    &.link--weight-medium {
+      @apply font-medium;
+    }
+
+    &.link--weight-semibold {
+      @apply font-semibold;
+    }
+
+    &.link--weight-bold {
+      @apply font-bold;
+    }
+
+    &.link--underline {
+      @apply underline;
+    }
+
+    &.link--italic {
+      @apply italic;
+    }
+  }
+}

@@ -12,6 +12,9 @@ export interface BodyProps extends AriaTextProps {
    * The font weight of the text.
    */
   weight?: 'normal' | 'medium' | 'semibold' | 'bold'
+  /**
+   * Whether the body should be underlined.
+   */
   underline?: boolean
   /**
    * Whether the body should be italicized.
