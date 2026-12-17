@@ -21,6 +21,15 @@ export function NSUIProvider({
         input: {
           defaultVariant: props.components?.input?.defaultVariant ?? 'solid'
         },
+        link: {
+          defaultUnderline: props.components?.link?.defaultUnderline ?? true
+        },
+        modal: {
+          defaultAnimations: {
+            fade: props.components?.modal?.defaultAnimations?.fade ?? true,
+            scale: props.components?.modal?.defaultAnimations?.scale ?? true
+          }
+        },
         popover: {
           defaultAnimations: {
             fade: props.components?.popover?.defaultAnimations?.fade ?? true,
@@ -31,12 +40,6 @@ export function NSUIProvider({
           defaultAnimations: {
             fade: props.components?.tooltip?.defaultAnimations?.fade ?? true,
             scale: props.components?.tooltip?.defaultAnimations?.scale ?? true
-          }
-        },
-        modal: {
-          defaultAnimations: {
-            fade: props.components?.modal?.defaultAnimations?.fade ?? true,
-            scale: props.components?.modal?.defaultAnimations?.scale ?? true
           }
         }
       }

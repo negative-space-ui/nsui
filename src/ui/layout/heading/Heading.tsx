@@ -19,6 +19,9 @@ export interface HeadingProps extends AriaHeadingProps {
    * The font weight of the heading.
    */
   weight?: 'normal' | 'medium' | 'semibold' | 'bold'
+  /**
+   * Whether the heading should be underlined.
+   */
   underline?: boolean
   /**
    * Whether the heading should be italicized.
