@@ -1,0 +1,25 @@
+@layer components {
+  .switch {
+    @apply inline-flex cursor-pointer items-center;
+
+    .switch__track {
+      @apply bg-muted-background relative inline-flex h-6 w-10 shrink-0 items-center rounded-full;
+    }
+
+    .switch__thumb {
+      @apply bg-neutral-background transition-duration pointer-events-none size-4 translate-x-1 rounded-full transition-transform ease-in-out;
+    }
+
+    &[data-selected] .switch__track {
+      @apply bg-muted-hover;
+    }
+
+    &[data-selected] .switch__thumb {
+      @apply translate-x-5;
+    }
+
+    &.switch--transition-color .switch__track {
+      @apply transition-duration transition-[background] ease-in-out;
+    }
+  }
+}
