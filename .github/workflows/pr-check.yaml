@@ -15,7 +15,7 @@ jobs:
         uses: actions/checkout@f548e57e544e1ff5a4c46bf1e1b8685f8e4a348a
 
       - name: Setup Node
-        uses: actions/setup-node@c51defed3c66206641406608e98ae1bd1e8d327f
+        uses: actions/setup-node@ebcb37d84df9ac7f6d8499870d7b519060d3c7f1
         with:
           node-version: 22
           cache: npm
