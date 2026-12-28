@@ -6,10 +6,11 @@ import {
 
 import { cn } from '@/utils/cn'
 
+import { Body } from '../../layout/body/Body'
 import { FieldError, type FieldErrorProps } from '../../layout/field-error/FieldError'
 import { Label, type LabelProps } from '../../layout/label/Label'
 import { InputPassword, type InputPasswordProps } from '../input-password/InputPassword'
-import { passwordFieldStyles } from './PasswordField.styles'
+import { passwordFieldDescriptionStyles, passwordFieldStyles } from './PasswordField.styles'
 
 export interface PasswordFieldProps extends AriaTextFieldProps {
   /**
@@ -19,6 +20,7 @@ export interface PasswordFieldProps extends AriaTextFieldProps {
     root?: string
     label?: NonNullable<LabelProps['classNames']>
     input?: NonNullable<InputPasswordProps['classNames']>
+    description?: string
     error?: string
   }
   /**
@@ -28,12 +30,17 @@ export interface PasswordFieldProps extends AriaTextFieldProps {
     root?: CSSProperties
     label?: NonNullable<LabelProps['styles']>
     input?: NonNullable<InputPasswordProps['styles']>
+    description?: CSSProperties
     error?: CSSProperties
   }
   /**
    * The label content for the password field.
    */
   label?: LabelProps['children']
+  /**
+   * The description content for the password field.
+   */
+  description?: string
   /**
    * The error message content for the password field.
    */
@@ -48,6 +55,7 @@ export const PasswordField = ({
   classNames,
   styles,
   label,
+  description,
   error,
   isInvalid,
   isRequired,
@@ -73,6 +81,15 @@ export const PasswordField = ({
             {label}
           </Label>
           <InputPassword {...inputProps} classNames={classNames?.input} styles={styles?.input} />
+          {description && (
+            <Body
+              slot="description"
+              className={cn(passwordFieldDescriptionStyles(), classNames?.description)}
+              style={styles?.description}
+            >
+              {description}
+            </Body>
+          )}
           <FieldError style={styles?.error} className={classNames?.error}>
             {error}
           </FieldError>
