@@ -1,0 +1,55 @@
+@layer components {
+  .checkmark {
+    &:not([data-selected]) {
+      @apply opacity-0;
+    }
+
+    &.checkmark--animation-fade,
+    &.checkmark--animation-pop {
+      @apply transition-duration ease-in-out;
+      transition-property: opacity, scale;
+    }
+
+    &.checkmark--transition-color {
+      @apply transition-duration ease-in-out;
+      transition-property: color;
+    }
+
+    &:is(.checkmark--animation-fade, .checkmark--animation-pop).checkmark--transition-color {
+      transition-property: opacity, scale, color;
+    }
+
+    &.checkmark--animation-fade[data-selected] {
+      @starting-style {
+        opacity: 0;
+      }
+    }
+
+    &.checkmark--animation-pop {
+      &:not([data-selected]) {
+        scale: 0.5;
+      }
+
+      &[data-selected] {
+        transition-timing-function: ease-in-out, cubic-bezier(0.34, 2, 0.64, 1), ease-in-out;
+        transition-duration: 500ms;
+
+        @starting-style {
+          scale: 0.5;
+        }
+      }
+    }
+
+    &.checkmark-neutral {
+      @apply text-neutral-foreground;
+    }
+
+    &.checkmark-muted {
+      @apply text-muted-foreground;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      transition: none !important;
+    }
+  }
+}

@@ -2,6 +2,10 @@
   .text-field {
     @apply flex flex-col;
 
+    .text-field__description {
+      @apply text-muted-foreground! ml-0.5 text-sm;
+    }
+
     .input {
       @apply mt-1 mb-0.5;
     }

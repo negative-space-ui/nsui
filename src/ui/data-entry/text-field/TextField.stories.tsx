@@ -9,6 +9,7 @@ const meta = {
   args: {
     classNames: { root: 'w-60' },
     label: 'Name',
+    description: 'Please enter your full name',
     error: 'Name is required'
   }
 } satisfies Meta<typeof TextField>
