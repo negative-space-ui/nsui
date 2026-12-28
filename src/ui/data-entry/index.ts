@@ -1,3 +1,4 @@
+export { Checkbox, type CheckboxFieldProps } from './checkbox/Checkbox'
 export { Form, type FormProps } from './form/Form'
 export { Input, type InputProps } from './input/Input'
 export { InputPassword, type InputPasswordProps } from './input-password/InputPassword'
