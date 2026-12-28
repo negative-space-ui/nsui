@@ -6,10 +6,11 @@ import {
 
 import { cn } from '@/utils/cn'
 
+import { Body } from '../../layout/body/Body'
 import { FieldError, type FieldErrorProps } from '../../layout/field-error/FieldError'
 import { Label, type LabelProps } from '../../layout/label/Label'
 import { Input, type InputProps } from '../input/Input'
-import { textFieldStyles } from './TextField.styles'
+import { textFieldDescriptionStyles, textFieldStyles } from './TextField.styles'
 
 export interface TextFieldProps extends AriaTextFieldProps {
   /**
@@ -19,6 +20,7 @@ export interface TextFieldProps extends AriaTextFieldProps {
     root?: string
     label?: NonNullable<LabelProps['classNames']>
     input?: NonNullable<InputProps['classNames']>
+    description?: string
     error?: string
   }
   /**
@@ -28,12 +30,17 @@ export interface TextFieldProps extends AriaTextFieldProps {
     root?: CSSProperties
     label?: NonNullable<LabelProps['styles']>
     input?: NonNullable<InputProps['styles']>
+    description?: CSSProperties
     error?: CSSProperties
   }
   /**
    * The label content for the text field.
    */
   label?: LabelProps['children']
+  /**
+   * The description content for the text field.
+   */
+  description?: string
   /**
    * The error message content for the text field.
    */
@@ -48,6 +55,7 @@ export const TextField = ({
   classNames,
   styles,
   label,
+  description,
   error,
   isInvalid,
   isRequired,
@@ -73,6 +81,15 @@ export const TextField = ({
             {label}
           </Label>
           <Input {...inputProps} classNames={classNames?.input} styles={styles?.input} />
+          {description && (
+            <Body
+              slot="description"
+              className={cn(textFieldDescriptionStyles(), classNames?.description)}
+              style={styles?.description}
+            >
+              {description}
+            </Body>
+          )}
           <FieldError style={styles?.error} className={classNames?.error}>
             {error}
           </FieldError>

@@ -9,6 +9,7 @@ const meta = {
   args: {
     classNames: { root: 'w-60' },
     label: 'Password',
+    description: 'Enter your password',
     error: 'Password is required'
   }
 } satisfies Meta<typeof PasswordField>

@@ -1,0 +1,54 @@
+@layer components {
+  .checkbox-field {
+    @apply flex w-fit flex-col;
+
+    .checkbox.checkbox--transition-color {
+      .checkbox__indicator {
+        @apply transition-duration transition-[background,border,color] ease-in-out;
+      }
+    }
+
+    .checkbox {
+      @apply relative flex w-fit cursor-pointer items-center gap-1.5;
+
+      .checkbox__indicator {
+        @apply inline-flex size-4 shrink-0 items-center justify-center border;
+
+        .checkmark {
+          @apply size-3;
+        }
+      }
+
+      &[data-focus-visible] .checkbox__indicator {
+        @apply outline-2 outline-offset-2;
+      }
+
+      &[data-disabled] {
+        @apply cursor-not-allowed opacity-50;
+      }
+    }
+
+    .checkbox__description {
+      @apply text-muted-foreground! ml-0.5 text-sm;
+    }
+
+    .checkbox.checkbox--neutral {
+      .checkbox__indicator {
+        @apply border-neutral-foreground;
+
+        .checkmark {
+          @apply text-neutral-background;
+        }
+      }
+
+      &[data-selected] .checkbox__indicator,
+      &[data-indeterminate] .checkbox__indicator {
+        @apply bg-neutral-foreground;
+      }
+
+      &[data-focus-visible] .checkbox__indicator {
+        @apply outline-neutral-foreground;
+      }
+    }
+  }
+}
