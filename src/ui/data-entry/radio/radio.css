@@ -1,0 +1,91 @@
+@layer components {
+  .radio-group {
+    @apply flex w-fit flex-col gap-1;
+
+    .radio-group__items {
+      @apply flex flex-col gap-1;
+    }
+
+    &[data-orientation='horizontal'] .radio-group__items {
+      @apply flex-row flex-wrap gap-4;
+    }
+
+    .radio-group__description {
+      @apply text-muted-foreground! text-sm;
+    }
+  }
+
+  .radio-field {
+    @apply flex w-fit flex-col;
+
+    .radio {
+      @apply relative flex w-fit cursor-pointer items-center gap-2;
+
+      .radio__indicator {
+        @apply inline-flex size-4 shrink-0 items-center justify-center border;
+
+        &::after {
+          content: '';
+          @apply size-2 opacity-0;
+          border-radius: inherit;
+        }
+      }
+
+      &[data-selected] .radio__indicator::after {
+        @apply opacity-100;
+      }
+
+      &[data-focus-visible] .radio__indicator {
+        @apply outline-2 outline-offset-2;
+      }
+
+      &[data-disabled] {
+        @apply opacity-50;
+      }
+    }
+
+    .radio.radio--neutral {
+      .radio__indicator {
+        @apply border-neutral-foreground;
+
+        &::after {
+          @apply bg-neutral-foreground;
+        }
+      }
+
+      &[data-focus-visible] .radio__indicator {
+        @apply outline-neutral-foreground;
+      }
+    }
+
+    .radio.radio--animation-fade .radio__indicator::after {
+      @apply transition-duration ease-in-out;
+      transition-property: opacity;
+    }
+
+    .radio.radio--transition-color .radio__indicator {
+      @apply transition-duration ease-in-out;
+      transition-property: border-color;
+
+      &::after {
+        @apply transition-duration ease-in-out;
+        transition-property: background-color;
+      }
+    }
+
+    .radio.radio--animation-fade.radio--transition-color .radio__indicator::after {
+      transition-property: opacity, background-color;
+    }
+
+    .radio__description {
+      @apply text-muted-foreground! ml-0.5 text-sm;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .radio__indicator,
+      .radio__indicator::after {
+        transition: none !important;
+      }
+    }
+  }
+}
