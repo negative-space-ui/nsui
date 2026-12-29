@@ -20,7 +20,7 @@ import {
   checkboxStyles
 } from './Checkbox.styles'
 
-export interface CheckboxFieldProps extends Omit<
+export interface CheckboxProps extends Omit<
   AriaCheckboxFieldProps,
   'children' | 'className' | 'style'
 > {
@@ -75,26 +75,30 @@ export const Checkbox = ({
   description,
   error,
   transitionColor,
+  isInvalid,
   color = 'neutral',
   ...props
-}: CheckboxFieldProps) => {
+}: CheckboxProps) => {
   const { application } = useNSUI()
 
   const resolvedTransitionColor = transitionColor ?? application?.transitionColor
 
   const resolvedRadius = radius ?? application?.radius
 
+  const resolvedColor = isInvalid ? 'danger' : color
+
   return (
     <CheckboxField
       {...props}
       className={cn(checkboxFieldStyles(), classNames?.root)}
       style={styles?.root}
+      isInvalid={isInvalid}
     >
       <CheckboxButton
         className={cn(
           checkboxStyles({ transitionColor: resolvedTransitionColor }),
           classNames?.checkbox,
-          `checkbox--${color}`
+          `checkbox--${resolvedColor}`
         )}
         style={styles?.checkbox}
       >

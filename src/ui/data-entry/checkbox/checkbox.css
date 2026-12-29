@@ -50,5 +50,30 @@
         @apply outline-neutral-foreground;
       }
     }
+
+    .checkbox.checkbox--danger {
+      @apply text-danger-background;
+
+      .checkbox__indicator {
+        @apply border-danger-background bg-danger-ghost;
+
+        .checkmark {
+          @apply text-danger-foreground;
+        }
+      }
+
+      &[data-hovered] .checkbox__indicator {
+        @apply bg-danger-ghost-hover;
+      }
+
+      &[data-selected] .checkbox__indicator,
+      &[data-indeterminate] .checkbox__indicator {
+        @apply bg-danger-background;
+      }
+
+      &[data-focus-visible] .checkbox__indicator {
+        @apply outline-danger-background;
+      }
+    }
   }
 }

@@ -8,7 +8,7 @@ import { useNSUI } from '@/provider/useNSUI'
 import type { Radius } from '@/types/radius'
 import { cn } from '@/utils/cn'
 
-import { popoverStyles } from './Popover.styles'
+import { type PopoverAnimations, popoverStyles } from './Popover.styles'
 
 export interface PopoverProps extends AriaPopoverProps {
   /**
@@ -22,22 +22,18 @@ export interface PopoverProps extends AriaPopoverProps {
   /**
    * The animation settings for the popover.
    */
-  animation?: {
-    scale?: boolean
-    fade?: boolean
-  }
+  animations?: PopoverAnimations[]
 }
 
 export const Popover = forwardRef<HTMLDivElement, PopoverProps>(
-  ({ className = null, radius, transitionColor, animation, ...props }, ref) => {
+  ({ className = null, radius, transitionColor, animations, ...props }, ref) => {
     const { application, components } = useNSUI()
 
     const resolvedRadius = radius ?? application?.radius
 
     const resolvedTransitionColor = transitionColor ?? application?.transitionColor
 
-    const resolvedAnimationScale = animation?.scale ?? components?.popover?.defaultAnimations?.scale
-    const resolvedAnimationFade = animation?.fade ?? components?.popover?.defaultAnimations?.fade
+    const resolvedAnimations = animations ?? components?.popover?.defaultAnimations ?? []
 
     return (
       <AriaPopover
@@ -45,11 +41,10 @@ export const Popover = forwardRef<HTMLDivElement, PopoverProps>(
         ref={ref}
         className={(values) =>
           cn(
+            ...resolvedAnimations.map((item) => popoverStyles({ animations: item })),
             popoverStyles({
               radius: resolvedRadius,
-              transitionColor: resolvedTransitionColor,
-              animationScale: resolvedAnimationScale,
-              animationFade: resolvedAnimationFade
+              transitionColor: resolvedTransitionColor
             }),
             typeof className === 'function' ? className(values) : className
           )

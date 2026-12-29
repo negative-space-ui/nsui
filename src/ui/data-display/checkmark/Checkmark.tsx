@@ -9,7 +9,7 @@ export interface CheckmarkProps extends LucideProps {
   /**
    * The animations to apply to the checkmark.
    */
-  animation?: CheckmarkAnimations[]
+  animations?: CheckmarkAnimations[]
   /**
    * Whether the checkmark is selected.
    * @selector [data-selected]
@@ -28,14 +28,16 @@ export interface CheckmarkProps extends LucideProps {
 export const Checkmark = ({
   className,
   isSelected = true,
-  animation = ['fade', 'pop'],
+  animations,
   transitionColor,
   color = 'neutral',
   ...props
 }: CheckmarkProps) => {
-  const { application } = useNSUI()
+  const { application, components } = useNSUI()
 
   const resolvedTransitionColor = transitionColor ?? application?.transitionColor ?? false
+
+  const resolvedAnimations = animations ?? components?.checkmark?.defaultAnimations
 
   return (
     <Check
@@ -44,8 +46,8 @@ export const Checkmark = ({
       role={props['aria-label'] ? 'img' : undefined}
       data-selected={isSelected || undefined}
       className={cn(
+        ...(resolvedAnimations?.map((item) => checkmarkStyles({ animations: item })) ?? []),
         checkmarkStyles({ transitionColor: resolvedTransitionColor }),
-        ...(animation?.map((item) => checkmarkStyles({ animation: item })) ?? []),
         className,
         `checkmark-${color}`
       )}

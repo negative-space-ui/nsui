@@ -18,10 +18,13 @@ jest.mock('./Checkmark.styles', () => ({
 describe('<Checkmark />', () => {
   beforeEach(() => {
     jest.clearAllMocks()
-    mockCheckmarkStyles.mockImplementation(({ animation }) =>
-      animation ? `animation-${animation}` : 'checkmark-base'
+    mockCheckmarkStyles.mockImplementation(({ animations }) =>
+      animations ? `animation-${animations}` : 'checkmark-base'
     )
-    mockUseNSUI.mockReturnValue({ application: { transitionColor: true } })
+    mockUseNSUI.mockReturnValue({
+      application: { transitionColor: true },
+      components: { checkmark: { defaultAnimations: ['fade', 'pop'] } }
+    })
   })
 
   it('renders a selected svg with the default animation and color', () => {
@@ -31,7 +34,12 @@ describe('<Checkmark />', () => {
 
     expect(checkmark.tagName.toLowerCase()).toBe('svg')
     expect(checkmark).toHaveAttribute('data-selected', 'true')
-    expect(checkmark).toHaveClass('checkmark-base', 'animation-fade', 'checkmark-neutral')
+    expect(checkmark).toHaveClass(
+      'checkmark-base',
+      'animation-fade',
+      'animation-pop',
+      'checkmark-neutral'
+    )
   })
 
   it('removes data-selected when isSelected is false', () => {
@@ -41,9 +49,22 @@ describe('<Checkmark />', () => {
   })
 
   it('applies every animation passed', () => {
-    render(<Checkmark data-testid="checkmark" animation={['fade', 'pop']} />)
+    render(<Checkmark data-testid="checkmark" animations={['fade', 'pop']} />)
 
     expect(screen.getByTestId('checkmark')).toHaveClass('animation-fade', 'animation-pop')
+  })
+
+  it('replaces provider animations and allows disabling them with an empty array', () => {
+    const { rerender } = render(<Checkmark data-testid="checkmark" animations={['pop']} />)
+
+    expect(screen.getByTestId('checkmark')).toHaveClass('animation-pop')
+    expect(screen.getByTestId('checkmark')).not.toHaveClass('animation-fade')
+
+    rerender(<Checkmark data-testid="checkmark" animations={[]} />)
+
+    expect(screen.getByTestId('checkmark')).toHaveClass('checkmark-base')
+    expect(screen.getByTestId('checkmark')).not.toHaveClass('animation-pop')
+    expect(screen.getByTestId('checkmark')).not.toHaveClass('animation-fade')
   })
 
   it('applies a custom color and className', () => {

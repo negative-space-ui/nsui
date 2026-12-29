@@ -9,7 +9,7 @@ import { useNSUI } from '@/provider/useNSUI'
 import type { Radius } from '@/types/radius'
 import { cn } from '@/utils/cn'
 
-import { modalOverlayStyles, modalStyles } from './Modal.styles'
+import { type ModalAnimations, modalOverlayStyles, modalStyles } from './Modal.styles'
 
 export interface ModalProps extends Omit<AriaModalProps, 'className' | 'style'> {
   /**
@@ -42,10 +42,7 @@ export interface ModalProps extends Omit<AriaModalProps, 'className' | 'style'> 
   /**
    * The animation settings for the modal.
    */
-  animation?: {
-    scale?: boolean
-    fade?: boolean
-  }
+  animations?: ModalAnimations[]
 }
 
 export const Modal = forwardRef<HTMLDivElement, ModalProps>((props, ref) => {
@@ -54,7 +51,7 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>((props, ref) => {
     styles,
     radius,
     transitionColor,
-    animation,
+    animations,
     children,
     showOverlay = true,
     ...rest
@@ -65,8 +62,7 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>((props, ref) => {
 
   const resolvedTransitionColor = transitionColor ?? application?.transitionColor
 
-  const resolvedAnimationScale = animation?.scale ?? components?.modal?.defaultAnimations?.scale
-  const resolvedAnimationFade = animation?.fade ?? components?.modal?.defaultAnimations?.fade
+  const resolvedAnimations = animations ?? components?.modal?.defaultAnimations ?? []
 
   return (
     <AriaModalOverlay
@@ -77,11 +73,10 @@ export const Modal = forwardRef<HTMLDivElement, ModalProps>((props, ref) => {
       <AriaModal
         ref={ref}
         className={cn(
+          ...resolvedAnimations.map((item) => modalStyles({ animations: item })),
           modalStyles({
             radius: resolvedRadius,
-            transitionColor: resolvedTransitionColor,
-            animationScale: resolvedAnimationScale,
-            animationFade: resolvedAnimationFade
+            transitionColor: resolvedTransitionColor
           }),
           classNames?.root
         )}

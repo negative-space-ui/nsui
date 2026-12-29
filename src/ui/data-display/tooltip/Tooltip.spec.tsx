@@ -30,10 +30,12 @@ const renderTooltip = (props: Partial<TooltipProps> = {}, ref?: React.Ref<HTMLDi
 describe('<Tooltip />', () => {
   beforeEach(() => {
     jest.clearAllMocks()
-    mockTooltipStyles.mockReturnValue('tooltip-base')
+    mockTooltipStyles.mockImplementation(({ animations }) =>
+      animations ? `animation-${animations}` : 'tooltip-base'
+    )
     mockUseNSUI.mockReturnValue({
       application: { radius: 'md', transitionColor: true },
-      components: { tooltip: { defaultAnimations: { scale: true, fade: false } } }
+      components: { tooltip: { defaultAnimations: ['scale'] } }
     })
   })
 
@@ -43,7 +45,7 @@ describe('<Tooltip />', () => {
     const tooltip = screen.getByRole('tooltip')
 
     expect(tooltip).toHaveTextContent('Tip')
-    expect(tooltip).toHaveClass('tooltip-base')
+    expect(tooltip).toHaveClass('tooltip-base', 'animation-scale')
   })
 
   it('merges a string className', () => {
@@ -68,21 +70,30 @@ describe('<Tooltip />', () => {
 
     expect(mockTooltipStyles).toHaveBeenLastCalledWith({
       radius: 'md',
-      transitionColor: true,
-      animationScale: true,
-      animationFade: false
+      transitionColor: true
     })
+    expect(mockTooltipStyles).toHaveBeenCalledWith({ animations: 'scale' })
+    expect(mockTooltipStyles).not.toHaveBeenCalledWith({ animations: 'fade' })
   })
 
-  it('lets props override the provider values, falling back per animation key', () => {
-    renderTooltip({ radius: 'full', transitionColor: false, animation: { fade: true } })
+  it('lets props replace the provider animations', () => {
+    renderTooltip({ radius: 'full', transitionColor: false, animations: ['fade'] })
 
     expect(mockTooltipStyles).toHaveBeenLastCalledWith({
       radius: 'full',
-      transitionColor: false,
-      animationScale: true,
-      animationFade: true
+      transitionColor: false
     })
+    expect(screen.getByRole('tooltip')).toHaveClass('animation-fade')
+    expect(screen.getByRole('tooltip')).not.toHaveClass('animation-scale')
+  })
+
+  it('allows disabling all provider animations with an empty array', () => {
+    renderTooltip({ animations: [] })
+
+    expect(screen.getByRole('tooltip')).toHaveClass('tooltip-base')
+    expect(screen.getByRole('tooltip')).not.toHaveClass('animation-scale')
+    expect(screen.getByRole('tooltip')).not.toHaveClass('animation-fade')
+    expect(mockTooltipStyles).not.toHaveBeenCalledWith({ animations: 'scale' })
   })
 
   it('does not crash when the provider has no configuration', () => {
@@ -91,10 +102,11 @@ describe('<Tooltip />', () => {
     expect(() => renderTooltip()).not.toThrow()
     expect(mockTooltipStyles).toHaveBeenLastCalledWith({
       radius: undefined,
-      transitionColor: undefined,
-      animationScale: undefined,
-      animationFade: undefined
+      transitionColor: undefined
     })
+    expect(mockTooltipStyles).not.toHaveBeenCalledWith(
+      expect.objectContaining({ animations: expect.anything() })
+    )
   })
 
   it('forwards the ref to the tooltip element', () => {
