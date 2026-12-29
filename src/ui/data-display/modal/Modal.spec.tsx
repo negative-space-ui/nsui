@@ -32,11 +32,13 @@ const getOverlay = () => getModal().parentElement as HTMLElement
 describe('<Modal />', () => {
   beforeEach(() => {
     jest.clearAllMocks()
-    mockModalStyles.mockReturnValue('modal-base')
+    mockModalStyles.mockImplementation(({ animations }) =>
+      animations ? `animation-${animations}` : 'modal-base'
+    )
     mockModalOverlayStyles.mockReturnValue('overlay-base')
     mockUseNSUI.mockReturnValue({
       application: { radius: 'md', transitionColor: true },
-      components: { modal: { defaultAnimations: { scale: true, fade: false } } }
+      components: { modal: { defaultAnimations: ['scale'] } }
     })
   })
 
@@ -44,7 +46,7 @@ describe('<Modal />', () => {
     renderModal()
 
     expect(screen.getByText('Content')).toBeInTheDocument()
-    expect(getModal()).toHaveClass('modal-base')
+    expect(getModal()).toHaveClass('modal-base', 'animation-scale')
     expect(getOverlay()).toHaveClass('overlay-base')
   })
 
@@ -82,21 +84,30 @@ describe('<Modal />', () => {
 
     expect(mockModalStyles).toHaveBeenLastCalledWith({
       radius: 'md',
-      transitionColor: true,
-      animationScale: true,
-      animationFade: false
+      transitionColor: true
     })
+    expect(mockModalStyles).toHaveBeenCalledWith({ animations: 'scale' })
+    expect(mockModalStyles).not.toHaveBeenCalledWith({ animations: 'fade' })
   })
 
-  it('lets props override the provider values, falling back per animation key', () => {
-    renderModal({ radius: 'full', transitionColor: false, animation: { fade: true } })
+  it('lets props replace the provider animations', () => {
+    renderModal({ radius: 'full', transitionColor: false, animations: ['fade'] })
 
     expect(mockModalStyles).toHaveBeenLastCalledWith({
       radius: 'full',
-      transitionColor: false,
-      animationScale: true,
-      animationFade: true
+      transitionColor: false
     })
+    expect(getModal()).toHaveClass('animation-fade')
+    expect(getModal()).not.toHaveClass('animation-scale')
+  })
+
+  it('allows disabling all provider animations with an empty array', () => {
+    renderModal({ animations: [] })
+
+    expect(getModal()).toHaveClass('modal-base')
+    expect(getModal()).not.toHaveClass('animation-scale')
+    expect(getModal()).not.toHaveClass('animation-fade')
+    expect(mockModalStyles).not.toHaveBeenCalledWith({ animations: 'scale' })
   })
 
   it('does not crash when the provider has no configuration', () => {
@@ -105,10 +116,11 @@ describe('<Modal />', () => {
     expect(() => renderModal()).not.toThrow()
     expect(mockModalStyles).toHaveBeenLastCalledWith({
       radius: undefined,
-      transitionColor: undefined,
-      animationScale: undefined,
-      animationFade: undefined
+      transitionColor: undefined
     })
+    expect(mockModalStyles).not.toHaveBeenCalledWith(
+      expect.objectContaining({ animations: expect.anything() })
+    )
   })
 
   it('forwards the ref to the modal element and the remaining props to the overlay', () => {

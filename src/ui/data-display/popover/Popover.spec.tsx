@@ -30,10 +30,12 @@ const renderPopover = (props: Partial<PopoverProps> = {}, ref?: React.Ref<HTMLDi
 describe('<Popover />', () => {
   beforeEach(() => {
     jest.clearAllMocks()
-    mockPopoverStyles.mockReturnValue('popover-base')
+    mockPopoverStyles.mockImplementation(({ animations }) =>
+      animations ? `animation-${animations}` : 'popover-base'
+    )
     mockUseNSUI.mockReturnValue({
       application: { radius: 'md', transitionColor: true },
-      components: { popover: { defaultAnimations: { scale: true, fade: false } } }
+      components: { popover: { defaultAnimations: ['scale'] } }
     })
   })
 
@@ -41,7 +43,7 @@ describe('<Popover />', () => {
     renderPopover()
 
     expect(screen.getByText('Content')).toBeInTheDocument()
-    expect(screen.getByTestId('popover')).toHaveClass('popover-base')
+    expect(screen.getByTestId('popover')).toHaveClass('popover-base', 'animation-scale')
   })
 
   it('merges a string className', () => {
@@ -66,21 +68,30 @@ describe('<Popover />', () => {
 
     expect(mockPopoverStyles).toHaveBeenLastCalledWith({
       radius: 'md',
-      transitionColor: true,
-      animationScale: true,
-      animationFade: false
+      transitionColor: true
     })
+    expect(mockPopoverStyles).toHaveBeenCalledWith({ animations: 'scale' })
+    expect(mockPopoverStyles).not.toHaveBeenCalledWith({ animations: 'fade' })
   })
 
-  it('lets props override the provider values, falling back per animation key', () => {
-    renderPopover({ radius: 'full', transitionColor: false, animation: { fade: true } })
+  it('lets props replace the provider animations', () => {
+    renderPopover({ radius: 'full', transitionColor: false, animations: ['fade'] })
 
     expect(mockPopoverStyles).toHaveBeenLastCalledWith({
       radius: 'full',
-      transitionColor: false,
-      animationScale: true,
-      animationFade: true
+      transitionColor: false
     })
+    expect(screen.getByTestId('popover')).toHaveClass('animation-fade')
+    expect(screen.getByTestId('popover')).not.toHaveClass('animation-scale')
+  })
+
+  it('allows disabling all provider animations with an empty array', () => {
+    renderPopover({ animations: [] })
+
+    expect(screen.getByTestId('popover')).toHaveClass('popover-base')
+    expect(screen.getByTestId('popover')).not.toHaveClass('animation-scale')
+    expect(screen.getByTestId('popover')).not.toHaveClass('animation-fade')
+    expect(mockPopoverStyles).not.toHaveBeenCalledWith({ animations: 'scale' })
   })
 
   it('does not crash when the provider has no configuration', () => {
@@ -89,10 +100,11 @@ describe('<Popover />', () => {
     expect(() => renderPopover()).not.toThrow()
     expect(mockPopoverStyles).toHaveBeenLastCalledWith({
       radius: undefined,
-      transitionColor: undefined,
-      animationScale: undefined,
-      animationFade: undefined
+      transitionColor: undefined
     })
+    expect(mockPopoverStyles).not.toHaveBeenCalledWith(
+      expect.objectContaining({ animations: expect.anything() })
+    )
   })
 
   it('forwards the ref to the popover element', () => {

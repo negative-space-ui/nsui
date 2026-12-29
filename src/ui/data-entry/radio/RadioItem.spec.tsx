@@ -34,11 +34,14 @@ const getLabel = () => screen.getByRole('radio').closest('label')
 describe('<RadioItem />', () => {
   beforeEach(() => {
     jest.clearAllMocks()
-    mockRadioStyles.mockImplementation(({ animation }) =>
-      animation ? `animation-${animation}` : 'radio'
+    mockRadioStyles.mockImplementation(({ animations }) =>
+      animations ? `animation-${animations}` : 'radio'
     )
     mockIndicatorStyles.mockReturnValue('radio__indicator')
-    mockUseNSUI.mockReturnValue({ application: { transitionColor: true } })
+    mockUseNSUI.mockReturnValue({
+      application: { transitionColor: true },
+      components: { radio: { defaultAnimations: ['fade'] } }
+    })
   })
 
   it('renders the label, the indicator and the defaults', () => {
@@ -53,6 +56,19 @@ describe('<RadioItem />', () => {
 
   it('disables the fade with an empty animations array', () => {
     renderItem({ animations: [] })
+
+    expect(getLabel()).not.toHaveClass('animation-fade')
+  })
+
+  it('accepts an explicit animation and does not crash without provider configuration', () => {
+    mockUseNSUI.mockReturnValue({ application: undefined, components: undefined })
+
+    const { unmount } = renderItem({ animations: ['fade'] })
+
+    expect(getLabel()).toHaveClass('animation-fade')
+
+    unmount()
+    renderItem()
 
     expect(getLabel()).not.toHaveClass('animation-fade')
   })
