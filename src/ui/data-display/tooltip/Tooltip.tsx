@@ -8,7 +8,7 @@ import { useNSUI } from '@/provider/useNSUI'
 import type { Radius } from '@/types/radius'
 import { cn } from '@/utils/cn'
 
-import { tooltipStyles } from './Tooltip.styles'
+import { type TooltipAnimations, tooltipStyles } from './Tooltip.styles'
 
 export type TooltipProps = AriaTooltipProps & {
   /**
@@ -22,33 +22,28 @@ export type TooltipProps = AriaTooltipProps & {
   /**
    * The animation settings for the tooltip.
    */
-  animation?: {
-    scale?: boolean
-    fade?: boolean
-  }
+  animations?: TooltipAnimations[]
 }
 
 export const Tooltip = forwardRef<HTMLDivElement, TooltipProps>(
-  ({ className = undefined, radius, transitionColor, animation, offset = 10, ...props }, ref) => {
+  ({ className = undefined, radius, transitionColor, animations, offset = 10, ...props }, ref) => {
     const { application, components } = useNSUI()
 
     const resolvedRadius = radius ?? application?.radius
 
     const resolvedTransitionColor = transitionColor ?? application?.transitionColor
 
-    const resolvedAnimationScale = animation?.scale ?? components?.tooltip?.defaultAnimations?.scale
-    const resolvedAnimationFade = animation?.fade ?? components?.tooltip?.defaultAnimations?.fade
+    const resolvedAnimations = animations ?? components?.tooltip?.defaultAnimations ?? []
 
     return (
       <AriaTooltip
         ref={ref}
         className={(values) =>
           cn(
+            ...resolvedAnimations.map((item) => tooltipStyles({ animations: item })),
             tooltipStyles({
               radius: resolvedRadius,
-              transitionColor: resolvedTransitionColor,
-              animationScale: resolvedAnimationScale,
-              animationFade: resolvedAnimationFade
+              transitionColor: resolvedTransitionColor
             }),
             typeof className === 'function' ? className(values) : className
           )

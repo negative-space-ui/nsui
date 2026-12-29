@@ -123,21 +123,6 @@ describe('<Input />', () => {
       expect(root).toHaveClass('input--primary')
       expect(root).not.toHaveClass('input--neutral')
     })
-
-    it('applies "danger" when isDanger is true', () => {
-      const { container } = render(<Input aria-label="Name" isDanger />)
-
-      expect(getRoot(container)).toHaveClass('input--danger')
-    })
-
-    it('isDanger overrides the color prop', () => {
-      const { container } = render(<Input aria-label="Name" isDanger color="primary" />)
-
-      const root = getRoot(container)
-
-      expect(root).toHaveClass('input--danger')
-      expect(root).not.toHaveClass('input--primary')
-    })
   })
 
   describe('style variants', () => {
@@ -282,7 +267,6 @@ describe('<Input />', () => {
       render(
         <Input
           aria-label="Name"
-          isDanger
           fullWidth
           radius="md"
           variant="solid"
@@ -294,7 +278,6 @@ describe('<Input />', () => {
 
       const input = screen.getByRole('textbox')
 
-      expect(input).not.toHaveAttribute('isDanger')
       expect(input).not.toHaveAttribute('fullWidth')
       expect(input).not.toHaveAttribute('radius')
       expect(input).not.toHaveAttribute('variant')

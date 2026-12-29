@@ -3,5 +3,6 @@
 @import './input/input.css';
 @import './input-password/input-password.css';
 @import './password-field/password-field.css';
+@import './radio/radio.css';
 @import './switch/switch.css';
 @import './text-field/text-field.css';

@@ -3,7 +3,7 @@ import { tv, type VariantProps } from 'tailwind-variants'
 export const checkmarkStyles = tv({
   base: 'checkmark',
   variants: {
-    animation: {
+    animations: {
       fade: 'checkmark--animation-fade',
       pop: 'checkmark--animation-pop'
     },
@@ -13,4 +13,4 @@ export const checkmarkStyles = tv({
   }
 })
 
-export type CheckmarkAnimations = VariantProps<typeof checkmarkStyles>['animation']
+export type CheckmarkAnimations = VariantProps<typeof checkmarkStyles>['animations']
