@@ -41,7 +41,6 @@ export interface InputProps extends Omit<
   variant?: InputVariants
   transitionColor?: boolean
   isInvalid?: boolean
-  isDanger?: boolean
   color?: 'neutral' | (string & {})
 }
 
@@ -58,7 +57,6 @@ export const Input = forwardRef<HTMLInputElement, InputProps>((props, ref) => {
     variant,
     transitionColor,
     isInvalid,
-    isDanger,
     color = 'neutral',
     ...inputProps
   } = contextProps
@@ -72,9 +70,7 @@ export const Input = forwardRef<HTMLInputElement, InputProps>((props, ref) => {
 
   const resolvedIsInvalid = isInvalid ?? Boolean(inputProps['aria-invalid'])
 
-  const resolvedIsDanger = resolvedIsInvalid || isDanger
-
-  const resolvedColor = resolvedIsDanger ? 'danger' : color
+  const resolvedColor = resolvedIsInvalid ? 'danger' : color
 
   return (
     <div

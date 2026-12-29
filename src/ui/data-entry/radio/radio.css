@@ -40,7 +40,7 @@
       }
 
       &[data-disabled] {
-        @apply opacity-50;
+        @apply cursor-not-allowed opacity-50;
       }
     }
 
@@ -58,6 +58,26 @@
       }
     }
 
+    .radio.radio--danger {
+      @apply text-danger-background;
+
+      .radio__indicator {
+        @apply border-danger-background bg-danger-ghost;
+
+        &::after {
+          @apply bg-danger-background;
+        }
+      }
+
+      &[data-hovered] .radio__indicator {
+        @apply bg-danger-ghost-hover;
+      }
+
+      &[data-focus-visible] .radio__indicator {
+        @apply outline-danger-background;
+      }
+    }
+
     .radio.radio--animation-fade .radio__indicator::after {
       @apply transition-duration ease-in-out;
       transition-property: opacity;
@@ -65,7 +85,7 @@
 
     .radio.radio--transition-color .radio__indicator {
       @apply transition-duration ease-in-out;
-      transition-property: border-color;
+      transition-property: border-color, background-color;
 
       &::after {
         @apply transition-duration ease-in-out;

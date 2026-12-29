@@ -83,12 +83,14 @@ export const RadioItem = ({
       style={styles?.root}
     >
       <RadioButton
-        className={cn(
-          ...resolvedAnimations!.map((item) => radioStyles({ animations: item })),
-          radioStyles({ transitionColor: resolvedTransitionColor }),
-          classNames?.radio,
-          `radio--${color}`
-        )}
+        className={({ isInvalid }) =>
+          cn(
+            ...(resolvedAnimations ?? []).map((item) => radioStyles({ animations: item })),
+            radioStyles({ transitionColor: resolvedTransitionColor }),
+            classNames?.radio,
+            `radio--${isInvalid ? 'danger' : color}`
+          )
+        }
         style={styles?.radio}
       >
         <span
