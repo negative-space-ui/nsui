@@ -28,6 +28,28 @@ export interface RadioGroupProps
     Omit<AriaRadioGroupProps, 'children' | 'className' | 'style'>,
     Pick<RadioItemProps, 'radius' | 'transitionColor' | 'color' | 'animations'> {
   /**
+   * Custom class names for the different parts of the component.
+   */
+  classNames?: {
+    root?: string
+    label?: NonNullable<LabelProps['classNames']>
+    items?: string
+    item?: NonNullable<RadioItemProps['classNames']>
+    description?: string
+    error?: string
+  }
+  /**
+   * Custom styles for the different parts of the component.
+   */
+  styles?: {
+    root?: CSSProperties
+    label?: NonNullable<LabelProps['styles']>
+    items?: CSSProperties
+    item?: NonNullable<RadioItemProps['styles']>
+    description?: CSSProperties
+    error?: CSSProperties
+  }
+  /**
    * The items to be rendered.
    */
   items: RadioGroupItem[]
@@ -43,28 +65,6 @@ export interface RadioGroupProps
    * The error message content for the group.
    */
   error?: FieldErrorProps['children']
-  /**
-   * Custom class names for the different parts of the component.
-   */
-  classNames?: {
-    root?: string
-    label?: NonNullable<LabelProps['classNames']>
-    items?: string
-    item?: RadioItemProps['classNames']
-    description?: string
-    error?: string
-  }
-  /**
-   * Custom styles for the different parts of the component.
-   */
-  styles?: {
-    root?: CSSProperties
-    label?: NonNullable<LabelProps['styles']>
-    items?: CSSProperties
-    item?: RadioItemProps['styles']
-    description?: CSSProperties
-    error?: CSSProperties
-  }
 }
 
 export const RadioGroup = ({
