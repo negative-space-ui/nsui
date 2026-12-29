@@ -18,6 +18,9 @@ export function NSUIProvider({
         button: {
           defaultVariant: props.components?.button?.defaultVariant ?? 'solid'
         },
+        checkmark: {
+          defaultAnimations: props.components?.checkmark?.defaultAnimations ?? ['fade', 'pop']
+        },
         input: {
           defaultVariant: props.components?.input?.defaultVariant ?? 'solid'
         },
@@ -25,22 +28,16 @@ export function NSUIProvider({
           defaultUnderline: props.components?.link?.defaultUnderline ?? true
         },
         modal: {
-          defaultAnimations: {
-            fade: props.components?.modal?.defaultAnimations?.fade ?? true,
-            scale: props.components?.modal?.defaultAnimations?.scale ?? true
-          }
+          defaultAnimations: props.components?.modal?.defaultAnimations ?? ['fade', 'scale']
         },
         popover: {
-          defaultAnimations: {
-            fade: props.components?.popover?.defaultAnimations?.fade ?? true,
-            scale: props.components?.popover?.defaultAnimations?.scale ?? true
-          }
+          defaultAnimations: props.components?.popover?.defaultAnimations ?? ['fade', 'scale']
+        },
+        radio: {
+          defaultAnimations: props.components?.radio?.defaultAnimations ?? ['fade']
         },
         tooltip: {
-          defaultAnimations: {
-            fade: props.components?.tooltip?.defaultAnimations?.fade ?? true,
-            scale: props.components?.tooltip?.defaultAnimations?.scale ?? true
-          }
+          defaultAnimations: props.components?.tooltip?.defaultAnimations ?? ['fade', 'scale']
         }
       }
     }),

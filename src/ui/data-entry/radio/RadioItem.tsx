@@ -63,16 +63,18 @@ export const RadioItem = ({
   children,
   classNames,
   styles,
-  animations = ['fade'],
+  animations,
   description,
   radius = 'full',
   transitionColor,
   color = 'neutral',
   ...props
 }: RadioItemProps) => {
-  const { application } = useNSUI()
+  const { application, components } = useNSUI()
 
-  const resolvedTransitionColor = transitionColor ?? application?.transitionColor ?? false
+  const resolvedTransitionColor = transitionColor ?? application?.transitionColor
+
+  const resolvedAnimations = animations ?? components?.radio?.defaultAnimations
 
   return (
     <RadioField
@@ -82,8 +84,8 @@ export const RadioItem = ({
     >
       <RadioButton
         className={cn(
+          ...resolvedAnimations!.map((item) => radioStyles({ animations: item })),
           radioStyles({ transitionColor: resolvedTransitionColor }),
-          ...animations.map((item) => radioStyles({ animation: item })),
           classNames?.radio,
           `radio--${color}`
         )}

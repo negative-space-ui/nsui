@@ -2,7 +2,12 @@ import { createContext, type ReactNode } from 'react'
 
 import type { Radius } from '@/types/radius'
 import type { ButtonVariants } from '@/ui/action/button/Button.styles'
+import type { CheckmarkAnimations } from '@/ui/data-display/checkmark/Checkmark.styles'
+import type { ModalAnimations } from '@/ui/data-display/modal/Modal.styles'
+import type { PopoverAnimations } from '@/ui/data-display/popover/Popover.styles'
+import type { TooltipAnimations } from '@/ui/data-display/tooltip/Tooltip.styles'
 import type { InputVariants } from '@/ui/data-entry/input/Input.styles'
+import type { RadioAnimations } from '@/ui/data-entry/radio/Radio.styles'
 
 export interface NSUIContextProps {
   children: ReactNode
@@ -24,6 +29,9 @@ export interface NSUIContextValue {
     button?: {
       defaultVariant?: ButtonVariants
     }
+    checkmark?: {
+      defaultAnimations?: CheckmarkAnimations[]
+    }
     input?: {
       defaultVariant?: InputVariants
     }
@@ -31,22 +39,16 @@ export interface NSUIContextValue {
       defaultUnderline?: boolean
     }
     modal?: {
-      defaultAnimations?: {
-        fade?: boolean
-        scale?: boolean
-      }
+      defaultAnimations?: ModalAnimations[]
     }
     popover?: {
-      defaultAnimations?: {
-        fade?: boolean
-        scale?: boolean
-      }
+      defaultAnimations?: PopoverAnimations[]
+    }
+    radio?: {
+      defaultAnimations?: RadioAnimations[]
     }
     tooltip?: {
-      defaultAnimations?: {
-        fade?: boolean
-        scale?: boolean
-      }
+      defaultAnimations?: TooltipAnimations[]
     }
   }
 }

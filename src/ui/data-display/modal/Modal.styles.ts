@@ -1,4 +1,4 @@
-import { tv } from 'tailwind-variants'
+import { tv, type VariantProps } from 'tailwind-variants'
 
 import { radiusTokens } from '@/tokens'
 
@@ -15,14 +15,14 @@ export const modalStyles = tv({
   base: 'modal',
   variants: {
     radius: radiusTokens,
-    animationScale: {
-      true: 'modal--animation-scale'
-    },
-    animationFade: {
-      true: 'modal--animation-fade'
+    animations: {
+      scale: 'modal--animation-scale',
+      fade: 'modal--animation-fade'
     },
     transitionColor: {
       true: 'modal--transition-color'
     }
   }
 })
+
+export type ModalAnimations = VariantProps<typeof modalStyles>['animations']

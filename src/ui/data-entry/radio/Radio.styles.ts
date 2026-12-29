@@ -16,7 +16,7 @@ export const radioStyles = tv({
   base: 'radio',
   variants: {
     transitionColor: { true: 'radio--transition-color' },
-    animation: { fade: 'radio--animation-fade' }
+    animations: { fade: 'radio--animation-fade' }
   }
 })
 
@@ -25,4 +25,4 @@ export const radioIndicatorStyles = tv({
   variants: { radius: radiusTokens }
 })
 
-export type RadioAnimations = VariantProps<typeof radioStyles>['animation']
+export type RadioAnimations = VariantProps<typeof radioStyles>['animations']
