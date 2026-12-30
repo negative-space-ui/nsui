@@ -9,6 +9,7 @@ import { Modal } from './Modal'
 const meta = {
   title: 'Data Display/Overlay/Modal',
   component: Modal,
+  subcomponents: { DialogTrigger },
   tags: ['autodocs'],
   args: {
     children: 'Some content'
