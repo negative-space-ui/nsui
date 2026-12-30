@@ -1,0 +1,19 @@
+@layer components {
+  .resizable-group {
+    .resizable-separator {
+      @apply bg-muted-background;
+
+      &[aria-orientation='horizontal'] {
+        @apply h-1 w-auto;
+      }
+
+      &[aria-orientation='vertical'] {
+        @apply h-auto w-1;
+      }
+
+      &:focus-visible {
+        @apply outline-muted-foreground outline-2;
+      }
+    }
+  }
+}

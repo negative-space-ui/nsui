@@ -26,6 +26,7 @@
     "lucide-react": "^1.88.0",
     "react": "^19.3.1",
     "react-aria-components": "^1.23.0",
+    "react-resizable-panels": "^4.28.2",
     "tailwind-variants": "^4.1.0",
     "tailwindcss": "^4.3.5"
   },
@@ -57,6 +58,7 @@
   },
   "overrides": {
     "glob": "^14.0.6",
-    "minimatch": "^11.0.10"
+    "minimatch": "^11.0.10",
+    "parse5": "^8.1.1"
   }
 }
