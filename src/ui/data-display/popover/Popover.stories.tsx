@@ -8,6 +8,7 @@ import { Popover } from './Popover'
 const meta = {
   title: 'Data Display/Overlay/Popover',
   component: Popover,
+  subcomponents: { DialogTrigger },
   tags: ['autodocs'],
   args: {
     children: 'Some content',
